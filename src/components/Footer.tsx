@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SocialLinks } from '@/components/SocialLinks';
 import { CHAT_URL, ROUTE_PATHS } from '@/types';
 
 export function Footer() {
@@ -24,6 +25,7 @@ export function Footer() {
             <p className="text-xs text-[#d8d8d8]">
               Made by <span className="text-white font-medium">ClodLeGrande</span>
             </p>
+            <SocialLinks />
           </div>
 
           <div className="space-y-3">
@@ -33,6 +35,7 @@ export function Footer() {
               <Link href={ROUTE_PATHS.models} className="hover:text-white transition-colors w-fit">Models</Link>
               <Link href={ROUTE_PATHS.docs} className="hover:text-white transition-colors w-fit">Documentation</Link>
               <Link href={ROUTE_PATHS.pricing} className="hover:text-white transition-colors w-fit">Pricing &amp; Subscriptions</Link>
+              <Link href={ROUTE_PATHS.changelog} className="hover:text-white transition-colors w-fit">Changelog</Link>
               <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80 transition-opacity w-fit">Start Chat</a>
             </nav>
           </div>

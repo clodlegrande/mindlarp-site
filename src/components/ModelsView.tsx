@@ -140,6 +140,12 @@ export function ModelsView() {
             API Documentation
           </Link>
         </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Link href={ROUTE_PATHS.changelog} className="text-sm text-[#9a9a9a] hover:text-white transition-colors">
+            Model changelog →
+          </Link>
+        </div>
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
