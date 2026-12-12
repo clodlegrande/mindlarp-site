@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
+import { HttpError, config, countRows, dbRequest } from '@/lib/billing-rest';
+import { CHAT_URL } from '@/types';
+
 export const runtime = 'nodejs';
 
 const plans = {
@@ -20,15 +23,6 @@ const ALLOWED_ORIGINS = new Set([
 const CHECKOUT_WINDOW_MS = 10 * 60 * 1000;
 const CHECKOUT_MAX_PENDING = 5;
 
-class HttpError extends Error {
-  status: number;
-
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
-
 function corsHeaders(request: NextRequest): Record<string, string> {
   const origin = request.headers.get('origin');
   if (!origin || !ALLOWED_ORIGINS.has(origin)) return {};
@@ -39,52 +33,6 @@ function corsHeaders(request: NextRequest): Record<string, string> {
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };
-}
-
-function config() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new HttpError(503, 'Billing database is not configured.');
-  return { url: url.replace(/\/$/, ''), key };
-}
-
-async function dbRequest<T>(
-  schema: 'public' | 'mindlarp',
-  path: string,
-  init: RequestInit = {},
-): Promise<{ data: T; response: Response }> {
-  const { url, key } = config();
-  let response: Response;
-  try {
-    response = await fetch(`${url}/rest/v1/${path}`, {
-      ...init,
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        'Content-Type': 'application/json',
-        'Accept-Profile': schema,
-        'Content-Profile': schema,
-        ...(init.headers ?? {}),
-      },
-      cache: 'no-store',
-    });
-  } catch {
-    throw new HttpError(503, 'Billing database is temporarily unavailable.');
-  }
-  const data = (await response.json().catch(() => null)) as T;
-  if (!response.ok) {
-    throw new HttpError(503, 'Billing database is temporarily unavailable.');
-  }
-  return { data, response };
-}
-
-async function countRows(schema: 'public' | 'mindlarp', path: string): Promise<number> {
-  const { response } = await dbRequest<unknown>(schema, path, {
-    method: 'HEAD',
-    headers: { Prefer: 'count=exact', Range: '0-0' },
-  });
-  const count = Number(response.headers.get('content-range')?.split('/')[1] ?? 0);
-  return Number.isFinite(count) ? count : 0;
 }
 
 async function authenticate(request: NextRequest) {
@@ -232,8 +180,8 @@ export async function POST(request: NextRequest) {
           order_id: orderId,
           description: `MindLarp ${plan.name} — 1 month`,
           customer_id: user.id,
-          success_redirect_url: 'https://mindlarp.com/pricing?payment=return',
-          fail_redirect_url: 'https://mindlarp.com/pricing?payment=failed',
+          success_redirect_url: `${CHAT_URL}/billing?checkout=return`,
+          fail_redirect_url: `${CHAT_URL}/billing?checkout=failed`,
           metadata: { planId, userId: user.id },
           ...(testMode ? { test: true } : {}),
         }),
@@ -258,6 +206,60 @@ export async function POST(request: NextRequest) {
         }),
       });
       return json({ payUrl: payment.pay_url, orderId });
+    }
+
+    if (body.action === 'payment_status') {
+      const select =
+        'id,order_id,plan_id,status,provider_payment_id,pay_url,amount_rub,currency,test_mode,expires_at,paid_at,created_at';
+      const readOrder = async () => {
+        const { data } = await dbRequest<Array<Record<string, unknown>>>(
+          'mindlarp',
+          `payment_orders?user_id=eq.${encodeURIComponent(user.id)}&select=${select}&order=created_at.desc&limit=1`,
+        );
+        return data[0] ?? null;
+      };
+
+      let order = await readOrder();
+      if (!order) return json({ order: null, billing: user.billing ?? {} });
+
+      // The webhook may not have arrived yet (or its retries were exhausted).
+      // Reconcile straight from RollyPay through the same idempotent function,
+      // which re-checks amount, currency and order ownership.
+      const settled = ['paid', 'refunded', 'chargeback'];
+      const apiKey = process.env.ROLLYPAY_API_KEY;
+      if (order.provider_payment_id && !settled.includes(String(order.status)) && apiKey) {
+        try {
+          const remoteResponse = await fetch(
+            `https://rollypay.io/api/v1/payments/${encodeURIComponent(String(order.provider_payment_id))}`,
+            { headers: { 'X-API-Key': apiKey, 'X-Nonce': randomUUID() }, cache: 'no-store' },
+          );
+          const remote = (await remoteResponse.json().catch(() => ({}))) as {
+            status?: string; amount?: string; payment_currency?: string;
+          };
+          if (remoteResponse.ok && remote.status && remote.amount && remote.payment_currency) {
+            await dbRequest('mindlarp', 'rpc/apply_rollypay_event', {
+              method: 'POST',
+              body: JSON.stringify({
+                p_order_id: order.order_id,
+                p_payment_id: order.provider_payment_id,
+                p_status: remote.status,
+                p_amount: remote.amount,
+                p_currency: remote.payment_currency,
+                p_test: order.test_mode,
+              }),
+            });
+            order = await readOrder();
+          }
+        } catch {
+          // RollyPay unreachable: report the stored state rather than failing.
+        }
+      }
+
+      const { data: refreshed } = await dbRequest<Array<{ billing: Record<string, unknown> | null }>>(
+        'mindlarp',
+        `users?id=eq.${encodeURIComponent(user.id)}&select=billing&limit=1`,
+      );
+      return json({ order, billing: refreshed[0]?.billing ?? {} });
     }
 
     return json({ error: 'Unsupported action.' }, 400);

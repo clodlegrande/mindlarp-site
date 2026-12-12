@@ -13,6 +13,16 @@ type RollyPayEvent = {
   test?: boolean;
 };
 
+const PAYMENT_STATUSES = [
+  'created',
+  'processing',
+  'paid',
+  'canceled',
+  'expired',
+  'chargeback',
+  'refunded',
+];
+
 export async function POST(request: NextRequest) {
   const secret = process.env.ROLLYPAY_SIGNING_SECRET;
   if (!secret) return NextResponse.json({ error: 'Webhook is not configured.' }, { status: 503 });
@@ -39,10 +49,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
   }
 
-  if (!event.order_id || !event.payment_id || !event.status || !event.amount || !event.currency) {
+  // Payout / refund-request events carry no payment status. Acknowledge them
+  // with 2xx so RollyPay does not retry for an hour over an event we ignore.
+  if (!event.status || !PAYMENT_STATUSES.includes(event.status)) {
+    return NextResponse.json({ received: true, ignored: true });
+  }
+  if (!event.order_id || !event.payment_id || !event.amount || !event.currency) {
     return NextResponse.json({ error: 'Incomplete payment event.' }, { status: 400 });
   }
-  if (!['created', 'processing', 'paid', 'canceled', 'expired', 'chargeback', 'refunded'].includes(event.status)) {
+  // Crypto underpayment arrives with status "processing" and is explicitly not
+  // a payment; the final outcome still comes as paid or expired.
+  if (event.event_type === 'payment.underpaid') {
     return NextResponse.json({ received: true, ignored: true });
   }
 
