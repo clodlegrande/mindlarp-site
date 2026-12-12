@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { PricingView } from '@/components/PricingView';
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
-  return <PricingView />;
+  return (
+    <Suspense fallback={null}>
+      <PricingView />
+    </Suspense>
+  );
 }

@@ -56,17 +56,28 @@ begin
     return false;
   end if;
 
+  -- RollyPay retries each event independently and out of order. Acknowledge
+  -- stale events without letting them roll back a terminal order state.
+  if v_order.status in ('refunded', 'chargeback') then
+    return true;
+  end if;
+  if v_order.paid_at is not null and p_status in ('created', 'processing', 'canceled', 'expired') then
+    return true;
+  end if;
+
   update mindlarp.payment_orders
   set provider_payment_id = p_payment_id,
       status = p_status,
-      test_mode = p_test,
       paid_at = case when p_status = 'paid' then coalesce(paid_at, v_now) else paid_at end,
       updated_at = v_now
   where id = v_order.id;
 
-  if p_status = 'paid' and not p_test and v_order.status <> 'paid' then
+  -- paid_at is the idempotency key: a retried 'paid' event must never grant
+  -- a second month. test_mode is fixed at order creation, not taken from the
+  -- event, so a forged test flag cannot unlock a real grant (or vice versa).
+  if p_status = 'paid' and not p_test and not v_order.test_mode and v_order.paid_at is null then
     select case
-      when billing->>'currentPeriodEnd' ~ '^\\d{4}-\\d{2}-\\d{2}T'
+      when billing->>'currentPeriodEnd' ~ '^\d{4}-\d{2}-\d{2}T'
       then (billing->>'currentPeriodEnd')::timestamptz
       else null
     end

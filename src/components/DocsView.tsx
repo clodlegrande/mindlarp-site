@@ -375,16 +375,16 @@ export function DocsView() {
                       <td className="py-3.5 pl-4">25</td>
                     </tr>
                     <tr className="hover:bg-white/[0.025] transition-colors">
-                      <td className="py-3.5 pr-4 text-white">Team</td>
+                      <td className="py-3.5 pr-4 text-white">Plus</td>
+                      <td className="py-3.5 px-4">500 RPM</td>
+                      <td className="py-3.5 px-4">3,000,000 TPM</td>
+                      <td className="py-3.5 pl-4">50</td>
+                    </tr>
+                    <tr className="hover:bg-white/[0.025] transition-colors">
+                      <td className="py-3.5 pr-4 text-white">Studio</td>
                       <td className="py-3.5 px-4">1,000 RPM</td>
                       <td className="py-3.5 px-4">6,000,000 TPM</td>
                       <td className="py-3.5 pl-4">100</td>
-                    </tr>
-                    <tr className="hover:bg-white/[0.025] transition-colors">
-                      <td className="py-3.5 pr-4 text-white">Enterprise</td>
-                      <td className="py-3.5 px-4">Custom</td>
-                      <td className="py-3.5 px-4">Dedicated cluster</td>
-                      <td className="py-3.5 pl-4">Unlimited</td>
                     </tr>
                   </tbody>
                 </table>

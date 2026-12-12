@@ -6,13 +6,7 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  allowedDevOrigins: [
-    'ais-dev-c64ethnyxmvllyh5fdmj5o-570492387513.us-west2.run.app',
-    'ais-pre-c64ethnyxmvllyh5fdmj5o-570492387513.us-west2.run.app',
-    '*.us-west2.run.app',
-    '*.run.app',
-    'localhost',
-  ],
+  allowedDevOrigins: ['localhost'],
 };
 
 export default nextConfig;

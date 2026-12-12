@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 type Locale = 'ru' | 'en';
 type DocumentKind = 'offer' | 'privacy';
@@ -45,7 +46,7 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '4. Оплата и возвраты', paragraphs: [
           '4.1. Стоимость товаров и услуг определяется тарифами, опубликованными в Сервисе на момент оформления заказа.',
-          '4.2. Оплата производится посредством доступных в Сервисе платёжных инструментов.',
+          '4.2. Оплата производится через платёжного агента RollyPay (rollypay.io) посредством доступных в Сервисе платёжных инструментов.',
           '4.3. Возврат денежных средств осуществляется в соответствии с применимым законодательством и условиями соответствующего товара или услуги.',
           '4.4. При возникновении технической проблемы Заказчик вправе обратиться в службу поддержки для проверки обстоятельств и решения вопроса о восстановлении доступа или возврате денежных средств в предусмотренных случаях.',
         ]},
@@ -121,11 +122,11 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '5. Передача данных третьим лицам', paragraphs: [
           '5.1. Оператор не продаёт персональные данные Пользователей третьим лицам.',
-          '5.2. Данные могут передаваться платёжным, техническим, информационным и иным поставщикам услуг в объёме, необходимом для функционирования Сервиса.',
+          '5.2. Данные могут передаваться поставщикам услуг в объёме, необходимом для функционирования Сервиса: RollyPay (rollypay.io) — обработка платежей и сведений о заказах; Supabase — аутентификация и хранение данных учётных записей; Vercel — хостинг Сервиса и техническая доставка контента.',
           '5.3. Передача данных государственным органам осуществляется исключительно в случаях и порядке, предусмотренных применимым законодательством.',
         ]},
         { heading: '6. Платёжные данные', paragraphs: [
-          '6.1. Обработка банковских карт и иных платёжных реквизитов может осуществляться непосредственно сторонним платёжным провайдером.',
+          '6.1. Оплата заказов осуществляется через платёжного агента RollyPay (rollypay.io). Обработка банковских карт и иных платёжных реквизитов производится непосредственно RollyPay и платёжными системами.',
           '6.2. Если иное не предусмотрено используемой платёжной инфраструктурой, Оператор не хранит полные реквизиты банковских карт Пользователей.',
         ]},
         { heading: '7. Хранение и защита данных', paragraphs: [
@@ -133,16 +134,21 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
           '7.2. Оператор принимает разумные технические и организационные меры для защиты данных от утраты, изменения, раскрытия и несанкционированного доступа.',
           '7.3. После достижения целей обработки данные могут быть удалены или обезличены, если их дальнейшее хранение не требуется законодательством.',
         ]},
-        { heading: '8. Права Пользователя', paragraphs: [
-          '8.1. В предусмотренных законом случаях Пользователь вправе запросить доступ к своим персональным данным, их изменение или удаление, а также воспользоваться иными предусмотренными законодательством правами.',
-          '8.2. Для реализации своих прав Пользователь может обратиться к Оператору по адресу mindlarp.inbox@gmail.com.',
+        { heading: '8. Файлы cookie и аналогичные технологии', paragraphs: [
+          '8.1. Сервис использует обязательные файлы cookie для обеспечения безопасности и корректной работы, а также для сохранения вашего выбора в баннере согласия на использование файлов cookie (срок хранения — 180 дней).',
+          '8.2. Аналитические файлы cookie используются только с вашего согласия. Вы можете принять все файлы cookie или ограничиться обязательными; чтобы изменить выбор, очистите файлы cookie браузера для сайта Сервиса.',
+          '8.3. Технические поставщики услуг (Supabase — аутентификация и хранение данных, Vercel — хостинг) могут обрабатывать технические данные устройства и подключения в объёме, необходимом для работы Сервиса.',
         ]},
-        { heading: '9. Изменение Политики', paragraphs: [
-          '9.1. Оператор вправе изменять настоящую Политику в связи с изменением законодательства, функциональности Сервиса или порядка обработки данных.',
-          '9.2. Актуальная редакция Политики публикуется в Сервисе.',
+        { heading: '9. Права Пользователя', paragraphs: [
+          '9.1. В предусмотренных законом случаях Пользователь вправе запросить доступ к своим персональным данным, их изменение или удаление, а также воспользоваться иными предусмотренными законодательством правами.',
+          '9.2. Для реализации своих прав Пользователь может обратиться к Оператору по адресу mindlarp.inbox@gmail.com.',
         ]},
-        { heading: '10. Контактная информация', paragraphs: [
-          '10.1. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.inbox@gmail.com.',
+        { heading: '10. Изменение Политики', paragraphs: [
+          '10.1. Оператор вправе изменять настоящую Политику в связи с изменением законодательства, функциональности Сервиса или порядка обработки данных.',
+          '10.2. Актуальная редакция Политики публикуется в Сервисе.',
+        ]},
+        { heading: '11. Контактная информация', paragraphs: [
+          '11.1. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.inbox@gmail.com.',
         ]},
       ],
       operatorNote: 'В исходном тексте политики не указаны полное юридическое наименование оператора, регистрационные сведения и адрес. Эти данные и сведения о фактических поставщиках обработки данных следует проверить и добавить перед юридическим использованием.',
@@ -172,7 +178,7 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '4. Payment and refunds', paragraphs: [
           '4.1. The price of products and services is determined by the plans published in the Service at the time the order is placed.',
-          '4.2. Payment is made using the payment instruments available in the Service.',
+          '4.2. Payment is made through the payment agent RollyPay (rollypay.io) using the payment instruments available in the Service.',
           '4.3. Refunds are made in accordance with applicable law and the terms of the relevant product or service.',
           '4.4. If a technical issue occurs, the Customer may contact support to have the circumstances reviewed and to discuss restoration of access or a refund where applicable.',
         ]},
@@ -248,11 +254,11 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '5. Disclosure to third parties', paragraphs: [
           '5.1. The Operator does not sell Users’ personal data to third parties.',
-          '5.2. Data may be transferred to payment, technical, information, and other service providers to the extent necessary for the operation of the Service.',
+          '5.2. Data may be transferred to service providers to the extent necessary for the operation of the Service: RollyPay (rollypay.io) — payment processing and order information; Supabase — authentication and account data storage; Vercel — Service hosting and technical content delivery.',
           '5.3. Data is transferred to government authorities only in the cases and manner provided by applicable law.',
         ]},
         { heading: '6. Payment data', paragraphs: [
-          '6.1. Bank cards and other payment details may be processed directly by a third-party payment provider.',
+          '6.1. Orders are paid through the payment agent RollyPay (rollypay.io). Bank cards and other payment details are processed directly by RollyPay and the payment systems.',
           '6.2. Unless otherwise required by the payment infrastructure in use, the Operator does not store Users’ full bank-card details.',
         ]},
         { heading: '7. Data storage and protection', paragraphs: [
@@ -260,22 +266,29 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
           '7.2. The Operator takes reasonable technical and organisational measures to protect data against loss, alteration, disclosure, and unauthorised access.',
           '7.3. Once the purposes of processing have been achieved, data may be deleted or anonymised unless further storage is required by law.',
         ]},
-        { heading: '8. User rights', paragraphs: [
-          '8.1. Where provided by law, the User may request access to their personal data, its correction or deletion, and may exercise other rights provided by law.',
-          '8.2. To exercise these rights, the User may contact the Operator at mindlarp.inbox@gmail.com.',
+        { heading: '8. Cookies and similar technologies', paragraphs: [
+          '8.1. The Service uses essential cookies to keep it secure and working, and to remember your choice in the cookie consent banner (stored for 180 days).',
+          '8.2. Optional analytics cookies are used only with your consent. You may accept all cookies or limit yourself to essential ones; to change your choice, clear the Service’s cookies in your browser.',
+          '8.3. Technical service providers (Supabase — authentication and data storage; Vercel — hosting) may process technical device and connection data to the extent necessary for the operation of the Service.',
         ]},
-        { heading: '9. Changes to the Policy', paragraphs: [
-          '9.1. The Operator may amend this Policy in response to changes in legislation, Service functionality, or data-processing procedures.',
-          '9.2. The current version of the Policy is published in the Service.',
+        { heading: '9. User rights', paragraphs: [
+          '9.1. Where provided by law, the User may request access to their personal data, its correction or deletion, and may exercise other rights provided by law.',
+          '9.2. To exercise these rights, the User may contact the Operator at mindlarp.inbox@gmail.com.',
         ]},
-        { heading: '10. Contact information', paragraphs: [
-          '10.1. For questions about the Service, the Customer may contact support at mindlarp.inbox@gmail.com.',
+        { heading: '10. Changes to the Policy', paragraphs: [
+          '10.1. The Operator may amend this Policy in response to changes in legislation, Service functionality, or data-processing procedures.',
+          '10.2. The current version of the Policy is published in the Service.',
+        ]},
+        { heading: '11. Contact information', paragraphs: [
+          '11.1. For questions about the Service, the Customer may contact support at mindlarp.inbox@gmail.com.',
         ]},
       ],
       operatorNote: 'The source policy does not specify the Operator’s full legal name, registration details, or address. These details and information about actual data-processing providers should be verified and added before using this document as a final legal instrument.',
     },
   },
 };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [
@@ -286,15 +299,21 @@ export function generateStaticParams() {
   ];
 }
 
+function resolveDocument(locale: string, document: string): { lang: Locale; kind: DocumentKind } | null {
+  if (locale !== 'ru' && locale !== 'en') return null;
+  if (document !== 'offer' && document !== 'privacy') return null;
+  return { lang: locale, kind: document };
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string; document: string }>;
 }): Promise<Metadata> {
   const { locale, document } = await params;
-  const validLocale: Locale = locale === 'en' ? 'en' : 'ru';
-  const validDocument: DocumentKind = document === 'privacy' ? 'privacy' : 'offer';
-  return { title: `${DOCUMENTS[validLocale][validDocument].title} · MindLarp` };
+  const resolved = resolveDocument(locale, document);
+  if (!resolved) return {};
+  return { title: `${DOCUMENTS[resolved.lang][resolved.kind].title} · MindLarp` };
 }
 
 export default async function LegalPage({
@@ -303,8 +322,9 @@ export default async function LegalPage({
   params: Promise<{ locale: string; document: string }>;
 }) {
   const { locale, document } = await params;
-  const lang: Locale = locale === 'en' ? 'en' : 'ru';
-  const kind: DocumentKind = document === 'privacy' ? 'privacy' : 'offer';
+  const resolved = resolveDocument(locale, document);
+  if (!resolved) notFound();
+  const { lang, kind } = resolved;
   const doc = DOCUMENTS[lang][kind];
   const isRu = lang === 'ru';
 

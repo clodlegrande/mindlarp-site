@@ -1,4 +1,4 @@
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
@@ -11,10 +11,40 @@ const plans = {
 
 type PlanId = keyof typeof plans;
 
+const ALLOWED_ORIGINS = new Set([
+  'https://mindlarp.com',
+  'https://www.mindlarp.com',
+  'https://chat.mindlarp.com',
+]);
+
+const CHECKOUT_WINDOW_MS = 10 * 60 * 1000;
+const CHECKOUT_MAX_PENDING = 5;
+
+class HttpError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function corsHeaders(request: NextRequest): Record<string, string> {
+  const origin = request.headers.get('origin');
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return {};
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
+
 function config() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Billing database is not configured.');
+  if (!url || !key) throw new HttpError(503, 'Billing database is not configured.');
   return { url: url.replace(/\/$/, ''), key };
 }
 
@@ -24,44 +54,54 @@ async function dbRequest<T>(
   init: RequestInit = {},
 ): Promise<{ data: T; response: Response }> {
   const { url, key } = config();
-  const response = await fetch(`${url}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      'Accept-Profile': schema,
-      'Content-Profile': schema,
-      ...(init.headers ?? {}),
-    },
-    cache: 'no-store',
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${url}/rest/v1/${path}`, {
+      ...init,
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'Accept-Profile': schema,
+        'Content-Profile': schema,
+        ...(init.headers ?? {}),
+      },
+      cache: 'no-store',
+    });
+  } catch {
+    throw new HttpError(503, 'Billing database is temporarily unavailable.');
+  }
   const data = (await response.json().catch(() => null)) as T;
   if (!response.ok) {
-    throw new Error(
-      data && typeof data === 'object' && 'message' in data
-        ? String((data as { message: unknown }).message)
-        : `Database request failed (${response.status}).`,
-    );
+    throw new HttpError(503, 'Billing database is temporarily unavailable.');
   }
   return { data, response };
 }
 
+async function countRows(schema: 'public' | 'mindlarp', path: string): Promise<number> {
+  const { response } = await dbRequest<unknown>(schema, path, {
+    method: 'HEAD',
+    headers: { Prefer: 'count=exact', Range: '0-0' },
+  });
+  const count = Number(response.headers.get('content-range')?.split('/')[1] ?? 0);
+  return Number.isFinite(count) ? count : 0;
+}
+
 async function authenticate(request: NextRequest) {
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
-  if (!token) throw new Error('Authentication required.');
+  if (!token) throw new HttpError(401, 'Authentication required.');
   const { url, key } = config();
   const authResponse = await fetch(`${url}/auth/v1/user`, {
     headers: { apikey: key, Authorization: `Bearer ${token}` },
     cache: 'no-store',
   });
-  if (!authResponse.ok) throw new Error('Session is invalid or expired.');
+  if (!authResponse.ok) throw new HttpError(401, 'Session is invalid or expired.');
   const authUser = (await authResponse.json()) as {
     id?: string;
     email?: string;
     email_confirmed_at?: string | null;
   };
-  if (!authUser.id) throw new Error('Authenticated user was not found.');
+  if (!authUser.id) throw new HttpError(401, 'Authenticated user was not found.');
 
   let links = await dbRequest<Array<{ site_user_id: string; email: string }>>(
     'public',
@@ -74,15 +114,16 @@ async function authenticate(request: NextRequest) {
   if (!siteUserId) {
     const email = authUser.email?.trim().toLowerCase();
     if (!email || !authUser.email_confirmed_at) {
-      throw new Error('Verify your email address before linking your MindLarp account.');
+      throw new HttpError(403, 'Verify your email address before linking your MindLarp account.');
     }
 
+    // eq, not ilike: '_' and '%' are legal in emails and would act as wildcards.
     const candidates = await dbRequest<Array<{ id: string; email: string }>>(
       'mindlarp',
-      `users?email=ilike.${encodeURIComponent(email)}&select=id,email&limit=2`,
+      `users?email=eq.${encodeURIComponent(email)}&select=id,email&limit=2`,
     );
     if (candidates.data.length !== 1) {
-      throw new Error('No unique MindLarp account matches this verified email.');
+      throw new HttpError(409, 'No unique MindLarp account matches this verified email.');
     }
 
     const canonicalUser = candidates.data[0];
@@ -102,7 +143,7 @@ async function authenticate(request: NextRequest) {
     );
     siteUserId = links.data[0]?.site_user_id;
     if (siteUserId !== canonicalUser.id) {
-      throw new Error('This MindLarp account is already linked to another chat identity.');
+      throw new HttpError(409, 'This MindLarp account is already linked to another chat identity.');
     }
   }
 
@@ -111,42 +152,56 @@ async function authenticate(request: NextRequest) {
     `users?id=eq.${encodeURIComponent(siteUserId)}&select=id,email,billing&limit=1`,
   );
   const user = users.data[0];
-  if (!user) throw new Error('MindLarp account was not found.');
+  if (!user) throw new HttpError(404, 'MindLarp account was not found.');
   return user;
 }
 
+export async function OPTIONS(request: NextRequest) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request) });
+}
+
 export async function POST(request: NextRequest) {
+  const cors = corsHeaders(request);
+  const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: cors });
+
   try {
     const user = await authenticate(request);
     const body = (await request.json()) as { action?: string; planId?: string };
 
     if (body.action === 'billing' || body.action === 'subscription') {
-      return NextResponse.json({ billing: user.billing ?? {} });
+      return json({ billing: user.billing ?? {} });
     }
 
     if (body.action === 'count_usage_today') {
       const start = new Date();
       start.setUTCHours(0, 0, 0, 0);
-      const { response } = await dbRequest<unknown>(
+      const count = await countRows(
         'mindlarp',
         `usage_events?user_id=eq.${encodeURIComponent(user.id)}&created_at=gte.${encodeURIComponent(start.toISOString())}&select=id`,
-        { method: 'HEAD', headers: { Prefer: 'count=exact', Range: '0-0' } },
       );
-      const range = response.headers.get('content-range');
-      const count = Number(range?.split('/')[1] ?? 0);
-      return NextResponse.json({ count: Number.isFinite(count) ? count : 0 });
+      return json({ count });
     }
 
     if (body.action === 'checkout') {
-      if (!body.planId || !(body.planId in plans)) {
-        return NextResponse.json({ error: 'Unknown subscription plan.' }, { status: 400 });
+      if (!body.planId || !Object.hasOwn(plans, body.planId)) {
+        return json({ error: 'Unknown subscription plan.' }, 400);
       }
       const planId = body.planId as PlanId;
       const plan = plans[planId];
       const apiKey = process.env.ROLLYPAY_API_KEY;
       if (!apiKey) {
-        return NextResponse.json({ error: 'RollyPay is not configured yet.' }, { status: 503 });
+        return json({ error: 'RollyPay is not configured yet.' }, 503);
       }
+
+      const windowStart = new Date(Date.now() - CHECKOUT_WINDOW_MS).toISOString();
+      const recentPending = await countRows(
+        'mindlarp',
+        `payment_orders?user_id=eq.${encodeURIComponent(user.id)}&status=eq.pending&created_at=gte.${encodeURIComponent(windowStart)}&select=id`,
+      );
+      if (recentPending >= CHECKOUT_MAX_PENDING) {
+        return json({ error: 'Too many checkout attempts. Try again in a few minutes.' }, 429);
+      }
+
       const testMode = process.env.ROLLYPAY_TEST_MODE === 'true' && process.env.VERCEL_ENV !== 'production';
       const orderId = `mlp_${randomUUID()}`;
       const inserted = await dbRequest<Array<{ id: string }>>('mindlarp', 'payment_orders', {
@@ -162,7 +217,7 @@ export async function POST(request: NextRequest) {
           test_mode: testMode,
         }),
       });
-      if (!inserted.data[0]) throw new Error('Could not create a payment order.');
+      if (!inserted.data[0]) throw new HttpError(502, 'Could not create a payment order.');
 
       const paymentResponse = await fetch('https://rollypay.io/api/v1/payments', {
         method: 'POST',
@@ -191,7 +246,7 @@ export async function POST(request: NextRequest) {
         await dbRequest('mindlarp', `payment_orders?id=eq.${encodeURIComponent(inserted.data[0].id)}`, {
           method: 'PATCH', body: JSON.stringify({ status: 'creation_failed', updated_at: new Date().toISOString() }),
         }).catch(() => undefined);
-        return NextResponse.json({ error: payment.error || 'RollyPay could not create the payment.' }, { status: 502 });
+        return json({ error: payment.error || 'RollyPay could not create the payment.' }, 502);
       }
       await dbRequest('mindlarp', `payment_orders?id=eq.${encodeURIComponent(inserted.data[0].id)}`, {
         method: 'PATCH',
@@ -202,13 +257,14 @@ export async function POST(request: NextRequest) {
           updated_at: new Date().toISOString(),
         }),
       });
-      return NextResponse.json({ payUrl: payment.pay_url, orderId });
+      return json({ payUrl: payment.pay_url, orderId });
     }
 
-    return NextResponse.json({ error: 'Unsupported action.' }, { status: 400 });
+    return json({ error: 'Unsupported action.' }, 400);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Billing service error.';
-    const status = /authentication|session/i.test(message) ? 401 : /not found/i.test(message) ? 403 : 500;
-    return NextResponse.json({ error: message }, { status });
+    if (error instanceof HttpError) {
+      return json({ error: error.message }, error.status);
+    }
+    return json({ error: 'Billing service error.' }, 500);
   }
 }

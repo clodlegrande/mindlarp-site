@@ -86,9 +86,24 @@ const MODELS: Record<ModelKey, ModelSpec> = {
     promptCode: `POST https://api.mindlarp.com/v1/chat/completions
 {
   "model": "larp-1-coder",
-  "tools": ["read_file", "apply_patch", "run_tests"],
   "messages": [
     { "role": "user", "content": "Migrate auth middleware to rotating Ed25519 JWT keys without breaking active sessions." }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "apply_patch",
+        "description": "Apply a unified diff to the repository",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "patch": { "type": "string" }
+          },
+          "required": ["patch"]
+        }
+      }
+    }
   ]
 }`,
     outputLabel: 'Verified Unified Diff',

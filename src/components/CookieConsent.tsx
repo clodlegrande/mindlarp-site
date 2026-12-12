@@ -29,11 +29,19 @@ function readConsent(): string | null {
 
 function saveConsent(choice: Choice) {
   const value = encodeURIComponent(`${CONSENT_VERSION}:${choice}`);
-  const attributes = `Max-Age=${MAX_AGE}; Path=/; SameSite=Lax; Secure`;
+  const secure = window.isSecureContext ? '; Secure' : '';
+  const attributes = `Max-Age=${MAX_AGE}; Path=/; SameSite=Lax${secure}`;
 
   // Shared across the apex site and its chat subdomain. The unique v4 name
-  // avoids collisions with any older host-only consent cookie.
-  document.cookie = `${CONSENT_COOKIE}=${value}; ${attributes}; Domain=mindlarp.com`;
+  // avoids collisions with any older host-only consent cookie. On localhost
+  // and preview domains a Domain attribute would make the browser drop the
+  // cookie, so fall back to a host-only cookie there.
+  const { hostname } = window.location;
+  const domain =
+    hostname === 'mindlarp.com' || hostname.endsWith('.mindlarp.com')
+      ? '; Domain=mindlarp.com'
+      : '';
+  document.cookie = `${CONSENT_COOKIE}=${value}; ${attributes}${domain}`;
 }
 
 export function CookieConsent() {

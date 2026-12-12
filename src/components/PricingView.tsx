@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, Check, CreditCard } from 'lucide-react';
 import { CHAT_URL, ROUTE_PATHS } from '@/types';
 
@@ -85,9 +86,34 @@ const PLANS: SubscriptionPlan[] = [
   },
 ];
 
+function PaymentReturnBanner() {
+  const searchParams = useSearchParams();
+  const payment = searchParams.get('payment');
+  if (payment !== 'return' && payment !== 'failed') return null;
+
+  const succeeded = payment === 'return';
+  return (
+    <div
+      role="status"
+      className="glass-panel p-5 mb-6 text-sm leading-relaxed"
+      style={{ borderColor: succeeded ? 'rgba(216,243,106,.4)' : 'rgba(248,113,113,.4)' }}
+    >
+      <p className="text-white font-medium mb-1">
+        {succeeded ? 'Thank you for your payment!' : 'The payment was not completed'}
+      </p>
+      <p className="text-[#c2c9c3]">
+        {succeeded
+          ? 'Your plan activates automatically once RollyPay confirms the payment — this usually takes less than a minute. If it does not appear, contact mindlarp.inbox@gmail.com.'
+          : 'You have not been charged. You can try again, or contact mindlarp.inbox@gmail.com if the problem persists.'}
+      </p>
+    </div>
+  );
+}
+
 export function PricingView() {
   return (
     <main className="subpage-main">
+      <PaymentReturnBanner />
       <section className="subpage-hero">
         <div className="badge appear appear--pop" style={{ ['--d' as string]: '0.05s' }}>
           <CreditCard className="w-4 h-4 text-white" />
