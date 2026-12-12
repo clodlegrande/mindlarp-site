@@ -103,8 +103,8 @@ function PaymentReturnBanner() {
       </p>
       <p className="text-[#c2c9c3]">
         {succeeded
-          ? 'Your plan activates automatically once RollyPay confirms the payment — this usually takes less than a minute. If it does not appear, contact mindlarp.inbox@gmail.com.'
-          : 'You have not been charged. You can try again, or contact mindlarp.inbox@gmail.com if the problem persists.'}
+          ? 'Your plan activates automatically once RollyPay confirms the payment — this usually takes less than a minute. If it does not appear, contact mindlarp.contact@mindlarp.com.'
+          : 'You have not been charged. You can try again, or contact mindlarp.contact@mindlarp.com if the problem persists.'}
       </p>
     </div>
   );

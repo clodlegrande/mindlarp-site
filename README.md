@@ -24,4 +24,4 @@ npm run build
 npm start
 ```
 
-Contact: `mindlarp.inbox@gmail.com`
+Contact: `mindlarp.contact@mindlarp.com`

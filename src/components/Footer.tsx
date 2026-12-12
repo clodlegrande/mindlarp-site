@@ -43,8 +43,8 @@ export function Footer() {
           <div className="space-y-3">
             <div className="text-xs font-medium text-white">Contact &amp; Legal</div>
             <div className="flex flex-col gap-2 text-sm">
-              <a href="mailto:mindlarp.inbox@gmail.com" className="text-white/90 hover:text-white transition-colors w-fit">
-                mindlarp.inbox@gmail.com
+              <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white/90 hover:text-white transition-colors w-fit">
+                mindlarp.contact@mindlarp.com
               </a>
               <Link href="/legal/ru/offer" className="hover:text-white transition-colors w-fit">Публичная оферта (RU)</Link>
               <Link href="/legal/ru/privacy" className="hover:text-white transition-colors w-fit">Политика конфиденциальности (RU)</Link>
@@ -59,7 +59,7 @@ export function Footer() {
           <div>© 2026 MindLarp · Created by <span className="text-[#d8d8d8]">ClodLeGrande</span>. All rights reserved.</div>
           <div>
             Legal &amp; Support Contact:{' '}
-            <a href="mailto:mindlarp.inbox@gmail.com" className="text-[#d8d8d8] hover:text-white transition-colors">mindlarp.inbox@gmail.com</a>
+            <a href="mailto:mindlarp.contact@mindlarp.com" className="text-[#d8d8d8] hover:text-white transition-colors">mindlarp.contact@mindlarp.com</a>
           </div>
         </div>
       </div>

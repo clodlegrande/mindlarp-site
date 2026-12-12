@@ -77,7 +77,7 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         { heading: '10. Заключительные положения', paragraphs: [
           '10.1. Актуальная редакция настоящего Договора публикуется в Сервисе.',
           '10.2. Продолжение использования Сервиса после публикации новой редакции означает принятие её условий в той мере, в какой это допускается применимым законодательством.',
-          '10.3. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.inbox@gmail.com.',
+          '10.3. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.contact@mindlarp.com.',
         ]},
       ],
       operatorNote: 'В исходном тексте оферты не указаны полное юридическое наименование Исполнителя, регистрационные сведения и адрес. Эти данные необходимо добавить перед юридическим использованием документа.',
@@ -141,14 +141,14 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '9. Права Пользователя', paragraphs: [
           '9.1. В предусмотренных законом случаях Пользователь вправе запросить доступ к своим персональным данным, их изменение или удаление, а также воспользоваться иными предусмотренными законодательством правами.',
-          '9.2. Для реализации своих прав Пользователь может обратиться к Оператору по адресу mindlarp.inbox@gmail.com.',
+          '9.2. Для реализации своих прав Пользователь может обратиться к Оператору по адресу mindlarp.contact@mindlarp.com.',
         ]},
         { heading: '10. Изменение Политики', paragraphs: [
           '10.1. Оператор вправе изменять настоящую Политику в связи с изменением законодательства, функциональности Сервиса или порядка обработки данных.',
           '10.2. Актуальная редакция Политики публикуется в Сервисе.',
         ]},
         { heading: '11. Контактная информация', paragraphs: [
-          '11.1. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.inbox@gmail.com.',
+          '11.1. По вопросам использования Сервиса Заказчик может обратиться в службу поддержки по адресу mindlarp.contact@mindlarp.com.',
         ]},
       ],
       operatorNote: 'В исходном тексте политики не указаны полное юридическое наименование оператора, регистрационные сведения и адрес. Эти данные и сведения о фактических поставщиках обработки данных следует проверить и добавить перед юридическим использованием.',
@@ -209,7 +209,7 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         { heading: '10. Final provisions', paragraphs: [
           '10.1. The current version of this Agreement is published in the Service.',
           '10.2. Continued use of the Service after a new version is published constitutes acceptance of its terms to the extent permitted by applicable law.',
-          '10.3. For questions about the Service, the Customer may contact support at mindlarp.inbox@gmail.com.',
+          '10.3. For questions about the Service, the Customer may contact support at mindlarp.contact@mindlarp.com.',
         ]},
       ],
       operatorNote: 'The source offer does not specify the Provider’s full legal name, registration details, or address. Add these details before using this document as a final legal instrument.',
@@ -273,14 +273,14 @@ const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
         ]},
         { heading: '9. User rights', paragraphs: [
           '9.1. Where provided by law, the User may request access to their personal data, its correction or deletion, and may exercise other rights provided by law.',
-          '9.2. To exercise these rights, the User may contact the Operator at mindlarp.inbox@gmail.com.',
+          '9.2. To exercise these rights, the User may contact the Operator at mindlarp.contact@mindlarp.com.',
         ]},
         { heading: '10. Changes to the Policy', paragraphs: [
           '10.1. The Operator may amend this Policy in response to changes in legislation, Service functionality, or data-processing procedures.',
           '10.2. The current version of the Policy is published in the Service.',
         ]},
         { heading: '11. Contact information', paragraphs: [
-          '11.1. For questions about the Service, the Customer may contact support at mindlarp.inbox@gmail.com.',
+          '11.1. For questions about the Service, the Customer may contact support at mindlarp.contact@mindlarp.com.',
         ]},
       ],
       operatorNote: 'The source policy does not specify the Operator’s full legal name, registration details, or address. These details and information about actual data-processing providers should be verified and added before using this document as a final legal instrument.',
@@ -395,7 +395,7 @@ export default async function LegalPage({
 
         <p className="mt-6 text-sm text-[#9a9a9a]">
           {isRu ? 'Контакт: ' : 'Contact: '}
-          <a href="mailto:mindlarp.inbox@gmail.com" className="text-white hover:underline">mindlarp.inbox@gmail.com</a>
+          <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white hover:underline">mindlarp.contact@mindlarp.com</a>
         </p>
       </article>
     </main>
