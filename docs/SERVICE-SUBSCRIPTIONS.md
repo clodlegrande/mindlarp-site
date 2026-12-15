@@ -97,7 +97,7 @@ curl -X POST https://mindlarp.com/api/service/subscriptions \
 
 - Rotate the token by setting a new value and redeploying; there is no token
   table, so rotation is immediate and invalidates the old token.
-- The chat reads the same `mindlarp.users.billing` record through
-  `/api/chat-console`, so a service grant takes effect on the next chat request
+- The chat reads the same `mindlarp.users.billing` record directly from the
+  shared database, so a service grant takes effect on the next chat request
   without any chat-side change.
 - Never expose this token to the chat frontend or to Supabase client code.
