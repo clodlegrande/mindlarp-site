@@ -18,7 +18,7 @@ const PRICES = [
   { plan: 'Free', usd: '$0', rub: '0 ₽', periodRu: 'бесплатно', periodEn: 'free' },
   { plan: 'Pro', usd: '$19', rub: '1 600 ₽', periodRu: 'в месяц', periodEn: 'per month' },
   { plan: 'Plus', usd: '$79', rub: '6 600 ₽', periodRu: 'в месяц', periodEn: 'per month' },
-  { plan: 'Studio', usd: '$199', rub: '16 600 ₽', periodRu: 'в месяц', periodEn: 'per month' },
+  { plan: 'Studio', usd: '$120', rub: '10 000 ₽', periodRu: 'в месяц', periodEn: 'per month' },
 ];
 
 const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
