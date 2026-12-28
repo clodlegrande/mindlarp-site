@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 const plans = {
   pro: { name: 'Pro', amount: 1600 },
   plus: { name: 'Plus', amount: 6600 },
-  studio: { name: 'Studio', amount: 16600 },
+  studio: { name: 'Studio', amount: 10000 },
 } as const;
 
 type PlanId = keyof typeof plans;
