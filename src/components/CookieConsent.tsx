@@ -71,32 +71,33 @@ export function CookieConsent() {
         right: 'max(12px, env(safe-area-inset-right))',
         bottom: 'max(12px, env(safe-area-inset-bottom))',
         width: 'auto',
-        maxWidth: 620,
+        maxWidth: 480,
         marginLeft: 'auto',
-        padding: 'clamp(16px, 4vw, 24px)',
-        borderRadius: 16,
-        border: '1px solid rgba(255,255,255,.18)',
-        background: '#111311',
-        color: '#f5f7f5',
-        boxShadow: '0 18px 70px rgba(0,0,0,.48)',
+        padding: '20px 22px',
+        borderRadius: 10,
+        border: '1px solid rgba(255,255,255,.14)',
+        background: 'rgba(10, 10, 12, 0.94)',
+        backdropFilter: 'blur(16px)',
+        color: '#ffffff',
+        boxShadow: '0 18px 60px rgba(0,0,0,.6)',
         fontFamily: 'inherit',
         boxSizing: 'border-box',
       }}
     >
-      <div style={{ fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: '#9aa69c', marginBottom: 9 }}>
+      <div style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: '#8e8e93', marginBottom: 6 }}>
         MindLarp · Privacy
       </div>
-      <h2 id="cookie-consent-title" style={{ fontSize: 20, lineHeight: 1.25, margin: '0 0 9px', fontWeight: 600 }}>
-        Your cookie preferences
+      <h2 id="cookie-consent-title" style={{ fontSize: 16, lineHeight: 1.3, margin: '0 0 8px', fontWeight: 500 }}>
+        Cookie preferences
       </h2>
-      <p id="cookie-consent-description" style={{ fontSize: 14, lineHeight: 1.55, color: '#c2c9c3', margin: '0 0 18px' }}>
+      <p id="cookie-consent-description" style={{ fontSize: 13, lineHeight: 1.55, color: '#a1a1aa', margin: '0 0 16px' }}>
         Essential cookies keep the service secure and working. Optional analytics cookies are used only if you accept all. Your choice is stored for 180 days.
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-        <button type="button" onClick={() => choose('all')} style={{ border: 0, borderRadius: 9, padding: '11px 16px', background: '#d8f36a', color: '#10130a', fontWeight: 650, cursor: 'pointer' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <button type="button" onClick={() => choose('all')} style={{ border: '1px solid #ffffff', borderRadius: 6, padding: '9px 15px', fontSize: 13, background: '#ffffff', color: '#0a0a0a', fontWeight: 500, cursor: 'pointer' }}>
           Accept all
         </button>
-        <button type="button" onClick={() => choose('necessary')} style={{ border: '1px solid rgba(255,255,255,.28)', borderRadius: 9, padding: '11px 16px', background: 'transparent', color: '#f5f7f5', fontWeight: 550, cursor: 'pointer' }}>
+        <button type="button" onClick={() => choose('necessary')} style={{ border: '1px solid rgba(255,255,255,.2)', borderRadius: 6, padding: '9px 15px', fontSize: 13, background: 'rgba(255,255,255,.04)', color: '#ffffff', fontWeight: 500, cursor: 'pointer' }}>
           Necessary only
         </button>
       </div>

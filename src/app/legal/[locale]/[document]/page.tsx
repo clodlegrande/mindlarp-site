@@ -361,77 +361,79 @@ export default async function LegalPage({
   const isRu = lang === 'ru';
 
   return (
-    <main className="subpage-main">
-      <article className="mx-auto w-full max-w-4xl">
-        <div className="subpage-hero">
-          <p className="text-xs uppercase tracking-[0.18em] text-[#9a9a9a]">MindLarp · Legal</p>
-          <h1 className="subpage-title">{doc.title}</h1>
-          <p className="text-sm text-[#9a9a9a]">{doc.published}</p>
-          <p className="lede max-w-3xl">{doc.intro}</p>
-          <nav className="flex flex-wrap gap-4 text-sm text-[#9a9a9a]" aria-label="Language and document versions">
-            <Link href={`/legal/${lang}/${kind === 'offer' ? 'privacy' : 'offer'}`} className="hover:text-white">
-              {isRu ? (kind === 'offer' ? 'Политика конфиденциальности' : 'Публичная оферта') : (kind === 'offer' ? 'Privacy Policy' : 'Public Offer')}
-            </Link>
-            <Link href={`/legal/${lang === 'ru' ? 'en' : 'ru'}/${kind}`} className="hover:text-white">
-              {isRu ? 'English version' : 'Русская версия'}
-            </Link>
-          </nav>
-        </div>
+    <div className="content-sheet">
+      <main className="subpage-main">
+        <article className="mx-auto w-full max-w-4xl">
+          <div className="subpage-hero">
+            <span className="eyebrow">MindLarp · Legal</span>
+            <h1 className="subpage-title">{doc.title}</h1>
+            <p className="font-mono text-xs text-[#96969e] mt-3">{doc.published}</p>
+            <p className="lede max-w-3xl">{doc.intro}</p>
+            <nav className="flex flex-wrap gap-5 mt-5 text-sm text-[#96969e]" aria-label="Language and document versions">
+              <Link href={`/legal/${lang}/${kind === 'offer' ? 'privacy' : 'offer'}`} className="hover:text-white transition-colors">
+                {isRu ? (kind === 'offer' ? 'Политика конфиденциальности →' : 'Публичная оферта →') : (kind === 'offer' ? 'Privacy Policy →' : 'Public Offer →')}
+              </Link>
+              <Link href={`/legal/${lang === 'ru' ? 'en' : 'ru'}/${kind}`} className="hover:text-white transition-colors">
+                {isRu ? 'English version →' : 'Русская версия →'}
+              </Link>
+            </nav>
+          </div>
 
-        {kind === 'offer' && (
-          <section className="glass-panel p-6 sm:p-8 mb-6">
-            <h2 className="text-lg font-medium text-white mb-4">{isRu ? 'Тарифы подписки' : 'Subscription plans'}</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead><tr className="border-b border-white/15 text-[#9a9a9a]">
-                  <th className="py-3 pr-4">{isRu ? 'Тариф' : 'Plan'}</th>
-                  <th className="py-3 px-4">USD</th>
-                  <th className="py-3 px-4">RUB</th>
-                  <th className="py-3 px-4">{isRu ? 'Квота (7 дней)' : 'Weekly quota'}</th>
-                  <th className="py-3 pl-4">{isRu ? 'Период' : 'Billing period'}</th>
-                </tr></thead>
-                <tbody className="divide-y divide-white/10 text-[#d8d8d8]">
-                  {PRICES.map((price) => (
-                    <tr key={price.plan}>
-                      <td className="py-3 pr-4 font-medium text-white">{price.plan}</td>
-                      <td className="py-3 px-4 tabular-nums">{price.usd}</td>
-                      <td className="py-3 px-4 tabular-nums">{price.rub}</td>
-                      <td className="py-3 px-4 tabular-nums">{isRu ? price.quotaRu : price.quotaEn}</td>
-                      <td className="py-3 pl-4">{isRu ? price.periodRu : price.periodEn}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
-
-        <div className="space-y-6">
-          {doc.sections.map((section) => (
-            <section key={section.heading} className="glass-panel p-6 sm:p-8">
-              <h2 className="text-lg font-medium text-white mb-3">{section.heading}</h2>
-              <div className="space-y-3 text-sm leading-relaxed text-[#d8d8d8]">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.bullets && (
-                  <ul className="list-disc space-y-2 pl-5">
-                    {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                  </ul>
-                )}
+          {kind === 'offer' && (
+            <section className="surface-card p-6 sm:p-8 mb-6">
+              <h2 className="text-lg font-medium text-white mb-4">{isRu ? 'Тарифы подписки' : 'Subscription plans'}</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead><tr className="border-b border-white/12 font-mono text-[11px] uppercase tracking-wider text-[#96969e]">
+                    <th className="py-3 pr-4 font-normal">{isRu ? 'Тариф' : 'Plan'}</th>
+                    <th className="py-3 px-4 font-normal">USD</th>
+                    <th className="py-3 px-4 font-normal">RUB</th>
+                    <th className="py-3 px-4 font-normal">{isRu ? 'Квота (7 дней)' : 'Weekly quota'}</th>
+                    <th className="py-3 pl-4 font-normal">{isRu ? 'Период' : 'Billing period'}</th>
+                  </tr></thead>
+                  <tbody className="divide-y divide-white/[0.08] text-[#d4d4dc]">
+                    {PRICES.map((price) => (
+                      <tr key={price.plan}>
+                        <td className="py-3 pr-4 font-medium text-white">{price.plan}</td>
+                        <td className="py-3 px-4 tabular-nums font-mono text-xs">{price.usd}</td>
+                        <td className="py-3 px-4 tabular-nums font-mono text-xs">{price.rub}</td>
+                        <td className="py-3 px-4 tabular-nums">{isRu ? price.quotaRu : price.quotaEn}</td>
+                        <td className="py-3 pl-4">{isRu ? price.periodRu : price.periodEn}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </section>
-          ))}
-        </div>
+          )}
 
-        <aside className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/5 p-5 text-sm leading-relaxed text-[#d8d8d8]">
-          <p className="font-medium text-white mb-1">{isRu ? 'Информация для завершения документа' : 'Information required to finalise this document'}</p>
-          <p>{doc.operatorNote}</p>
-        </aside>
+          <div className="space-y-5">
+            {doc.sections.map((section) => (
+              <section key={section.heading} className="surface-card p-6 sm:p-8">
+                <h2 className="text-lg font-medium text-white mb-3">{section.heading}</h2>
+                <div className="space-y-3 text-sm leading-relaxed text-[#d4d4dc]">
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.bullets && (
+                    <ul className="list-disc space-y-2 pl-5">
+                      {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </section>
+            ))}
+          </div>
 
-        <p className="mt-6 text-sm text-[#9a9a9a]">
-          {isRu ? 'Контакт: ' : 'Contact: '}
-          <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white hover:underline">mindlarp.contact@mindlarp.com</a>
-        </p>
-      </article>
-    </main>
+          <aside className="mt-6 rounded-xl border border-amber-500/25 bg-amber-500/[0.05] p-6 text-sm leading-relaxed text-[#d4d4dc]">
+            <p className="font-medium text-white mb-1">{isRu ? 'Информация для завершения документа' : 'Information required to finalise this document'}</p>
+            <p>{doc.operatorNote}</p>
+          </aside>
+
+          <p className="mt-6 text-sm text-[#96969e]">
+            {isRu ? 'Контакт: ' : 'Contact: '}
+            <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white hover:underline">mindlarp.contact@mindlarp.com</a>
+          </p>
+        </article>
+      </main>
+    </div>
   );
 }
