@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start -p 3000 -H 0.0.0.0",
     "clean": "rm -rf .next out dist",
-    "lint": "tsc --noEmit"
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/routes.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -21,7 +23,10 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "typescript": "6.0.3"
   }
 }

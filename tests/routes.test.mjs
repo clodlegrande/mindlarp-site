@@ -39,3 +39,34 @@ test('search index lists public pages only', async () => {
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(urls.sort(), pages.map(path => origin + path).sort());
 });
+
+test('production security headers are present once on every page', async () => {
+  for (const path of [...pages, ...payment]) {
+    const { headers, status } = await fetch(new URL(path, base), {
+      method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(status, 200, path);
+    assert.equal(headers.get('x-content-type-options'), 'nosniff', path);
+    assert.equal(headers.get('x-frame-options'), 'DENY', path);
+    assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin', path);
+    assert.equal(headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=(), payment=()', path);
+    const csp = headers.get('content-security-policy');
+    assert.ok(csp, path);
+    assert.doesNotMatch(csp, /,|unsafe-eval|\*/, path);
+    const directives = csp.split(';').map(value => value.trim());
+    for (const rule of ["default-src 'none'", "frame-ancestors 'none'", "base-uri 'none'",
+      "script-src-attr 'none'", "connect-src 'self'", "font-src 'self'"]) {
+      assert.ok(directives.includes(rule), path + ' missing ' + rule);
+    }
+  }
+});
+
+test('payment return shows pending confirmation and prevents accidental retries', async () => {
+  const html = await get('/payment/success');
+  assert.match(html, /<h1[^>]*>Payment processing<\/h1>/);
+  assert.match(html, /awaiting confirmation from RollyPay/);
+  assert.match(html, /Do not pay again immediately/);
+  assert.match(html, /<a[^>]*href="https:\/\/chat\.mindlarp\.com"[^>]*>Return to MindLarp Chat<\/a>/);
+  assert.doesNotMatch(html, /Thank you for your payment|lucide-circle-check/i);
+  assert.match(html, /lucide-hourglass/);
+});

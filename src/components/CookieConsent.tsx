@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore, useState } from 'react';
 
 const CONSENT_COOKIE = 'mindlarp_consent_v4';
 const CONSENT_VERSION = 'v4';
@@ -44,18 +44,15 @@ function saveConsent(choice: Choice) {
   document.cookie = `${CONSENT_COOKIE}=${value}; ${attributes}${domain}`;
 }
 
+const subscribe = () => () => {};
 export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setVisible(readConsent() === null);
-  }, []);
-
-  if (!visible) return null;
+  const [dismissed, dismiss] = useState(false);
+  const needsConsent = useSyncExternalStore(subscribe, () => readConsent() === null, () => false);
+  if (dismissed || !needsConsent) return null;
 
   const choose = (choice: Choice) => {
     saveConsent(choice);
-    setVisible(false);
+    dismiss(true);
   };
 
   return (

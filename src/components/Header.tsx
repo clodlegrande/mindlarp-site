@@ -6,10 +6,13 @@ import { CHAT_URL, ROUTE_PATHS } from "@/types";
 
 export function Header() {
   const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }: { pathname: string }) {
   const [open, toggle] = useState(false);
   const box = useRef<HTMLDivElement>(null),
     button = useRef<HTMLButtonElement>(null);
-  useEffect(() => toggle(false), [pathname]);
   useEffect(() => {
     if (!open) return;
     function outside(e: Event) {
@@ -59,7 +62,7 @@ export function Header() {
             <i />
           </button>
           <div id="links" hidden={!open}>
-            {Object.entries(ROUTE_PATHS).map(([route, href], i) => (
+            {Object.values(ROUTE_PATHS).map((href, i) => (
               <Link
                 key={href}
                 href={href}

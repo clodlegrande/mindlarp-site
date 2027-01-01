@@ -194,7 +194,7 @@ export function mountSky(cv, band) {
       last = q;
       if (pts.length > 16) pts.shift();
     }
-    o.onTouch && o.onTouch();
+    o.onTouch?.();
     wake();
   }
   cv.addEventListener("pointermove", move, { signal: events.signal });

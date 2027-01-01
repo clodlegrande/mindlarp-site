@@ -1,0 +1,51 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Test production routes
+        timeout-minutes: 3
+        shell: bash
+        env:
+          SITE_URL: http://127.0.0.1:3000
+        run: |
+          set -euo pipefail
+          node_modules/.bin/next start -H 127.0.0.1 -p 3000 &
+          server=$!
+          cleanup() {
+            kill "$server" 2>/dev/null || true
+            wait "$server" || true
+          }
+          trap cleanup EXIT
+          trap 'exit 1' INT TERM
+          for attempt in {1..30}; do
+            kill -0 "$server"
+            if curl -fs --max-time 2 "$SITE_URL/" >/dev/null; then
+              npm test
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Production server did not become ready" >&2
+          exit 1

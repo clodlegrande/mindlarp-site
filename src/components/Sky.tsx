@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import {
@@ -88,6 +89,7 @@ export function Features() {
         <div
           className={auto && visible && !hold ? "tabs rv cycling" : "tabs rv"}
           role="tablist"
+          tabIndex={-1}
           aria-label="Capabilities"
           style={{ "--i": index } as CSSProperties}
           onPointerEnter={() => pause(true)}
@@ -163,7 +165,10 @@ export function Features() {
           e.currentTarget.style.removeProperty("--my");
         }}
       >
-        <img
+        <Image
+          unoptimized
+          width={1400}
+          height={1128}
           src="/sky/2.webp"
           alt="Classical stone statues against a blue sky"
           loading="lazy"

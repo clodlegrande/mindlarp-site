@@ -28,7 +28,19 @@ Contact: `mindlarp.contact@mindlarp.com`
 
 ## Route checks
 
-With the production server running, run `node --test tests/routes.test.mjs`
+With the production server running, run `npm test`
 from a second terminal. Set `SITE_URL` to check another deployment.
 The tests check titles, canonical URLs, Open Graph URLs, legal translations,
-payment page indexing directives, robots.txt and sitemap.xml.
+payment page indexing directives, pending payment messaging, security headers,
+robots.txt and sitemap.xml.
+
+## Production headers
+
+Next.js sets the security headers in `next.config.mjs`. Configure the CDN to
+pass them through once. Disable duplicate edge rules for these headers.
+Browsers enforce all CSP policies together, so a second policy can block
+hydration even when the origin works. Check both cached and uncached responses
+and run the route checks with `SITE_URL` set to the public origin.
+
+Static App Router pages require inline hydration scripts and styles.
+Inline event handlers are blocked. Only development enables script evaluation.
