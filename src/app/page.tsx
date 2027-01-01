@@ -48,9 +48,9 @@ export default function HomePage() {
         <main className="hero-stage" id="top">
           <div className="hero-layout appear">
             <div>
-              <Link href={ROUTE_PATHS.changelog} className="release-link">
-                <span className="release-tag">Release</span>
-                <span>Larp 1 Coder (512K) joins Larp 1 in general availability</span>
+              <Link href={ROUTE_PATHS.models} className="hero-badge-link">
+                <span className="hero-badge-tag">Preview</span>
+                <span>Larp 1 (256K) &amp; Larp 1 Coder (512K) architecture overview</span>
                 <ArrowRight className="w-3.5 h-3.5 opacity-70" />
               </Link>
 
@@ -347,7 +347,7 @@ for await (const part of stream) {
                 Deploy <em>Larp 1</em> in your stack today.
               </h2>
               <p className="text-[15px] text-[#96969e] mt-3 leading-relaxed">
-                Start free inside MindLarp Chat with 20 weekly requests, or scale up to Studio and pay-as-you-go API throughput.
+                Start free inside MindLarp Chat with a weekly usage allowance, or scale up to Studio and pay-as-you-go API throughput.
               </p>
             </div>
 

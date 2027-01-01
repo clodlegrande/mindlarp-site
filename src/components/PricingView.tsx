@@ -26,11 +26,11 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '0 ₽',
     unit: 'forever',
     ctaLabel: 'Start Chat',
-    weeklyQuota: '20 requests / week',
+    weeklyQuota: 'Base weekly usage limit',
     features: [
       'Access to MindLarp Chat',
       'Larp 1 and Larp 1 Coder models',
-      'Up to 5 Agent & Coding runs / week',
+      '30% weekly sub-cap on Agent & Coding',
       'Up to 4,096 output tokens per reply',
     ],
   },
@@ -42,10 +42,10 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '1,600 ₽',
     unit: '/ month',
     ctaLabel: 'Subscribe',
-    weeklyQuota: '250 requests / week',
+    weeklyQuota: '15× Free weekly usage',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'All 250/week usable in Agent & Coding',
+      'Full weekly limit usable in Agent & Coding',
       'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
     ],
@@ -59,10 +59,10 @@ const PLANS: SubscriptionPlan[] = [
     unit: '/ month',
     featured: true,
     ctaLabel: 'Subscribe',
-    weeklyQuota: '1,000 requests / week',
+    weeklyQuota: '4× more usage than Pro',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'All 1,000/week usable in Agent & Coding',
+      'Full weekly limit usable in Agent & Coding',
       'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
     ],
@@ -75,10 +75,10 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '10,000 ₽',
     unit: '/ month',
     ctaLabel: 'Subscribe',
-    weeklyQuota: '2,500 requests / week',
+    weeklyQuota: '8.3× more usage than Pro',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'All 2,500/week usable in Agent & Coding',
+      'Highest weekly capacity for Agent, Coding & API',
       'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
     ],
@@ -95,7 +95,7 @@ export function PricingView() {
             Predictable plans for <em>chat</em> and <em>API</em>.
           </h1>
           <p className="lede">
-            Start with the free plan and move to a higher weekly request limit when your work requires it.
+            Start with the free plan and scale to higher weekly usage limits when your work requires it.
             Paid plans are billed monthly.
           </p>
           <div className="mt-6">
@@ -162,7 +162,7 @@ export function PricingView() {
         </section>
 
         <p className="text-xs text-[#5f5f67] mb-14">
-          Payments are processed securely by RollyPay. Weekly request quotas apply on a rolling 7-day window across MindLarp Chat and API.
+          Payments are processed securely by RollyPay. Token-weighted weekly usage limits reset every Monday at 00:00 UTC across MindLarp Chat and API.
         </p>
 
         <section className="surface-card p-7 sm:p-9">

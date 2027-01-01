@@ -362,7 +362,7 @@ body.menu-open .burger-bar:nth-child(3) {
   gap: 56px;
 }
 
-.release-link {
+.hero-badge-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -372,11 +372,11 @@ body.menu-open .burger-bar:nth-child(3) {
   transition: color 0.18s ease;
 }
 
-.release-link:hover {
+.hero-badge-link:hover {
   color: #ffffff;
 }
 
-.release-tag {
+.hero-badge-tag {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.04em;

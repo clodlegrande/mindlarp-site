@@ -19,8 +19,8 @@ const PRICES = [
     plan: 'Free',
     usd: '$0',
     rub: '0 ₽',
-    quotaRu: '20 запросов / нед (до 5 Agent/Coding)',
-    quotaEn: '20 requests / week (up to 5 Agent/Coding)',
+    quotaRu: 'Базовый недельный лимит (до 30% на Agent/Coding)',
+    quotaEn: 'Base weekly usage limit (30% Agent/Coding sub-cap)',
     periodRu: 'бесплатно',
     periodEn: 'free',
   },
@@ -28,8 +28,8 @@ const PRICES = [
     plan: 'Pro',
     usd: '$19',
     rub: '1 600 ₽',
-    quotaRu: '250 запросов / нед',
-    quotaEn: '250 requests / week',
+    quotaRu: '15× от Free (полный лимит на Agent/Coding)',
+    quotaEn: '15× Free weekly usage (full Agent/Coding)',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -37,8 +37,8 @@ const PRICES = [
     plan: 'Plus',
     usd: '$79',
     rub: '6 600 ₽',
-    quotaRu: '1 000 запросов / нед',
-    quotaEn: '1,000 requests / week',
+    quotaRu: '4× больше использования, чем Pro',
+    quotaEn: '4× more weekly usage than Pro',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -46,8 +46,8 @@ const PRICES = [
     plan: 'Studio',
     usd: '$120',
     rub: '10 000 ₽',
-    quotaRu: '2 500 запросов / нед',
-    quotaEn: '2,500 requests / week',
+    quotaRu: '8.3× больше использования, чем Pro',
+    quotaEn: '8.3× more weekly usage than Pro',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -388,7 +388,7 @@ export default async function LegalPage({
                     <th className="py-3 pr-4 font-normal">{isRu ? 'Тариф' : 'Plan'}</th>
                     <th className="py-3 px-4 font-normal">USD</th>
                     <th className="py-3 px-4 font-normal">RUB</th>
-                    <th className="py-3 px-4 font-normal">{isRu ? 'Квота (7 дней)' : 'Weekly quota'}</th>
+                    <th className="py-3 px-4 font-normal">{isRu ? 'Недельный лимит (сброс Пн 00:00 UTC)' : 'Weekly limit (resets Mon 00:00 UTC)'}</th>
                     <th className="py-3 pl-4 font-normal">{isRu ? 'Период' : 'Billing period'}</th>
                   </tr></thead>
                   <tbody className="divide-y divide-white/[0.08] text-[#d4d4dc]">
