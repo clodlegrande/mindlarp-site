@@ -15,10 +15,42 @@ type LegalDocument = {
 };
 
 const PRICES = [
-  { plan: 'Free', usd: '$0', rub: '0 ₽', periodRu: 'бесплатно', periodEn: 'free' },
-  { plan: 'Pro', usd: '$19', rub: '1 600 ₽', periodRu: 'в месяц', periodEn: 'per month' },
-  { plan: 'Plus', usd: '$79', rub: '6 600 ₽', periodRu: 'в месяц', periodEn: 'per month' },
-  { plan: 'Studio', usd: '$120', rub: '10 000 ₽', periodRu: 'в месяц', periodEn: 'per month' },
+  {
+    plan: 'Free',
+    usd: '$0',
+    rub: '0 ₽',
+    quotaRu: '20 запросов / нед (до 5 Agent/Coding)',
+    quotaEn: '20 requests / week (up to 5 Agent/Coding)',
+    periodRu: 'бесплатно',
+    periodEn: 'free',
+  },
+  {
+    plan: 'Pro',
+    usd: '$19',
+    rub: '1 600 ₽',
+    quotaRu: '250 запросов / нед',
+    quotaEn: '250 requests / week',
+    periodRu: 'в месяц',
+    periodEn: 'per month',
+  },
+  {
+    plan: 'Plus',
+    usd: '$79',
+    rub: '6 600 ₽',
+    quotaRu: '1 000 запросов / нед',
+    quotaEn: '1,000 requests / week',
+    periodRu: 'в месяц',
+    periodEn: 'per month',
+  },
+  {
+    plan: 'Studio',
+    usd: '$120',
+    rub: '10 000 ₽',
+    quotaRu: '2 500 запросов / нед',
+    quotaEn: '2,500 requests / week',
+    periodRu: 'в месяц',
+    periodEn: 'per month',
+  },
 ];
 
 const DOCUMENTS: Record<Locale, Record<DocumentKind, LegalDocument>> = {
@@ -355,6 +387,7 @@ export default async function LegalPage({
                   <th className="py-3 pr-4">{isRu ? 'Тариф' : 'Plan'}</th>
                   <th className="py-3 px-4">USD</th>
                   <th className="py-3 px-4">RUB</th>
+                  <th className="py-3 px-4">{isRu ? 'Квота (7 дней)' : 'Weekly quota'}</th>
                   <th className="py-3 pl-4">{isRu ? 'Период' : 'Billing period'}</th>
                 </tr></thead>
                 <tbody className="divide-y divide-white/10 text-[#d8d8d8]">
@@ -363,6 +396,7 @@ export default async function LegalPage({
                       <td className="py-3 pr-4 font-medium text-white">{price.plan}</td>
                       <td className="py-3 px-4 tabular-nums">{price.usd}</td>
                       <td className="py-3 px-4 tabular-nums">{price.rub}</td>
+                      <td className="py-3 px-4 tabular-nums">{isRu ? price.quotaRu : price.quotaEn}</td>
                       <td className="py-3 pl-4">{isRu ? price.periodRu : price.periodEn}</td>
                     </tr>
                   ))}

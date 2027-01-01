@@ -13,7 +13,7 @@ interface SubscriptionPlan {
   unit: string;
   featured?: boolean;
   ctaLabel: string;
-  requestsPerDay: string;
+  weeklyQuota: string;
   features: string[];
 }
 
@@ -26,61 +26,61 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '0 ₽',
     unit: 'forever',
     ctaLabel: 'Start Chat',
-    requestsPerDay: '50 requests / day',
+    weeklyQuota: '20 requests / week',
     features: [
       'Access to MindLarp Chat',
-      'Larp 1 model',
-      'Shared daily chat and API request quota',
-      'Standard service limits',
+      'Larp 1 and Larp 1 Coder models',
+      'Up to 5 Agent & Coding runs / week',
+      'Up to 4,096 output tokens per reply',
     ],
   },
   {
     id: 'pro',
     name: 'Pro',
-    tagline: 'More room for individual work',
+    tagline: 'For everyday work, research & coding',
     usdPrice: '$19',
     rubPrice: '1,600 ₽',
     unit: '/ month',
-    featured: true,
     ctaLabel: 'Subscribe',
-    requestsPerDay: '500 requests / day',
+    weeklyQuota: '250 requests / week',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'Higher daily request quota',
+      'All 250/week usable in Agent & Coding',
+      'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
-      'Monthly subscription',
     ],
   },
   {
     id: 'plus',
     name: 'Plus',
-    tagline: 'Expanded capacity for demanding workflows',
+    tagline: 'Best value for builders & heavy agent workflows',
     usdPrice: '$79',
     rubPrice: '6,600 ₽',
     unit: '/ month',
+    featured: true,
     ctaLabel: 'Subscribe',
-    requestsPerDay: '2,500 requests / day',
+    weeklyQuota: '1,000 requests / week',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'Expanded daily request quota',
+      'All 1,000/week usable in Agent & Coding',
+      'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
-      'Monthly subscription',
     ],
   },
   {
     id: 'studio',
     name: 'Studio',
-    tagline: 'The highest standard plan limit',
+    tagline: 'Maximum headroom for intensive daily work',
     usdPrice: '$120',
     rubPrice: '10,000 ₽',
     unit: '/ month',
     ctaLabel: 'Subscribe',
-    requestsPerDay: '10,000 requests / day',
+    weeklyQuota: '2,500 requests / week',
     features: [
       'Access to Larp 1 and Larp 1 Coder',
-      'Maximum standard daily request quota',
+      'All 2,500/week usable in Agent & Coding',
+      'Up to 8,192 output tokens & 24-step Coding',
       'Chat and API usage under one account',
-      'Monthly subscription',
     ],
   },
 ];
@@ -99,7 +99,7 @@ export function PricingView() {
         </h1>
 
         <p className="lede">
-          Start with the free plan and move to a higher request limit when your work requires it.
+          Start with the free plan and move to a higher weekly request limit when your work requires it.
           Paid plans are billed monthly.
         </p>
 
@@ -132,7 +132,7 @@ export function PricingView() {
               </div>
 
               <div className="hairline-divider mb-5" />
-              <p className="text-sm text-white mb-4">{plan.requestsPerDay}</p>
+              <p className="text-sm text-white mb-4">{plan.weeklyQuota}</p>
               <ul className="space-y-3 text-sm text-[#d8d8d8]">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
@@ -162,7 +162,7 @@ export function PricingView() {
       </section>
 
       <p className="text-xs text-[#9a9a9a] mb-12">
-        Payments are processed securely by RollyPay. Your plan is activated after payment confirmation.
+        Payments are processed securely by RollyPay. Weekly request quotas apply on a rolling 7-day window across MindLarp Chat and API.
       </p>
 
       <section className="glass-panel p-7 sm:p-8">
