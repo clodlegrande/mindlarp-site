@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { origin } from "./siteMetadata";
 import { Footer } from "@/components/Footer";
@@ -9,9 +9,12 @@ import "./globals.css";
 import "./editorial.css";
 import "./sky.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/JetBrainsMono-Regular.woff2", weight: "400" },
+    { path: "./fonts/JetBrainsMono-Medium.woff2", weight: "500" },
+  ],
+  preload: false,
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
