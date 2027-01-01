@@ -331,7 +331,7 @@ export function ModelsView() {
                 <td className="py-4 pl-4">512,000 tokens</td>
               </tr>
               <tr className="hover:bg-white/[0.025] transition-colors">
-                <td className="py-4 pr-4 text-[#9a9a9a]">Max Output Tokens</td>
+                <td className="py-4 pr-4 text-[#9a9a9a]">Max Output Tokens (API-only)</td>
                 <td className="py-4 px-4">32,768 tokens</td>
                 <td className="py-4 pl-4">65,536 tokens</td>
               </tr>
@@ -353,6 +353,10 @@ export function ModelsView() {
             </tbody>
           </table>
         </div>
+        <p className="text-xs text-[#9a9a9a] mt-4">
+          Max output values are API-only limits. MindLarp Chat caps replies at 8,192 output
+          tokens (Free plan: 4,096); the full ceiling applies to direct API usage.
+        </p>
       </section>
     </main>
   );
