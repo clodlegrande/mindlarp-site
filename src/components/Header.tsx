@@ -10,7 +10,7 @@ const NAV_ITEMS: Array<{
   route: PageRoute;
   label: string;
 }> = [
-  { route: 'home', label: 'Overview' },
+  { route: 'home', label: 'Product' },
   { route: 'models', label: 'Models' },
   { route: 'docs', label: 'Docs' },
   { route: 'pricing', label: 'Pricing' },
@@ -117,9 +117,7 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
-            <Link href={ROUTE_PATHS.docs} className="header-secondary">
-              API Keys
-            </Link>
+            <Link className="btn btn-ghost sign" href={ROUTE_PATHS.docs}>API Docs</Link>
 
             <a
               href={CHAT_URL}
@@ -127,7 +125,7 @@ export function Header() {
               rel="noopener noreferrer"
               className="btn btn-solid"
             >
-              <span>Start Chat</span>
+              <span>Try MindLarp</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 

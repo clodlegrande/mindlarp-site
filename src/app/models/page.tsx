@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Explore Larp 1 for multi-step reasoning and Larp 1 Coder for repository-scale software engineering.',
 };
 
-export default function ModelsPage() {
-  return <ModelsView />;
+export default async function ModelsPage({ searchParams }: { searchParams: Promise<{ model?: string }> }) {
+  const initial = (await searchParams).model === 'larp-1' ? 'larp-1' : 'larp-1-coder';
+  return <ModelsView key={initial} initial={initial} />;
 }

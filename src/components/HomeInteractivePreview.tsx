@@ -32,9 +32,9 @@ export function HomeInteractivePreview() {
     <div>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <span className="eyebrow">Live Execution Trace</span>
+          <span className="eyebrow">Examples</span>
           <h2 className="display-heading">
-            Inspect real output from <em>both weights</em>.
+            See how the models work
           </h2>
         </div>
 

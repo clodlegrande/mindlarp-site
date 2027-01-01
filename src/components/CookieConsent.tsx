@@ -64,43 +64,16 @@ export function CookieConsent() {
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-description"
-      style={{
-        position: 'fixed',
-        zIndex: 10000,
-        left: 'max(12px, env(safe-area-inset-left))',
-        right: 'max(12px, env(safe-area-inset-right))',
-        bottom: 'max(12px, env(safe-area-inset-bottom))',
-        width: 'auto',
-        maxWidth: 480,
-        marginLeft: 'auto',
-        padding: '20px 22px',
-        borderRadius: 10,
-        border: '1px solid rgba(255,255,255,.14)',
-        background: 'rgba(10, 10, 12, 0.94)',
-        backdropFilter: 'blur(16px)',
-        color: '#ffffff',
-        boxShadow: '0 18px 60px rgba(0,0,0,.6)',
-        fontFamily: 'inherit',
-        boxSizing: 'border-box',
-      }}
+      className="consent"
     >
-      <div style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: '#8e8e93', marginBottom: 6 }}>
-        MindLarp · Privacy
+      <div>
+        <h2 id="cookie-consent-title" className="sr-only">Cookie preferences</h2>
+        <p id="cookie-consent-description">
+          We use essential cookies and, with your consent, analytics. Your choice lasts 180 days.
+        </p>
       </div>
-      <h2 id="cookie-consent-title" style={{ fontSize: 16, lineHeight: 1.3, margin: '0 0 8px', fontWeight: 500 }}>
-        Cookie preferences
-      </h2>
-      <p id="cookie-consent-description" style={{ fontSize: 13, lineHeight: 1.55, color: '#a1a1aa', margin: '0 0 16px' }}>
-        Essential cookies keep the service secure and working. Optional analytics cookies are used only if you accept all. Your choice is stored for 180 days.
-      </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <button type="button" onClick={() => choose('all')} style={{ border: '1px solid #ffffff', borderRadius: 6, padding: '9px 15px', fontSize: 13, background: '#ffffff', color: '#0a0a0a', fontWeight: 500, cursor: 'pointer' }}>
-          Accept all
-        </button>
-        <button type="button" onClick={() => choose('necessary')} style={{ border: '1px solid rgba(255,255,255,.2)', borderRadius: 6, padding: '9px 15px', fontSize: 13, background: 'rgba(255,255,255,.04)', color: '#ffffff', fontWeight: 500, cursor: 'pointer' }}>
-          Necessary only
-        </button>
-      </div>
+      <button type="button" className="btn btn-ghost" onClick={() => choose('necessary')}>Necessary only</button>
+      <button type="button" className="btn btn-solid" onClick={() => choose('all')}>Accept all</button>
     </section>
   );
 }

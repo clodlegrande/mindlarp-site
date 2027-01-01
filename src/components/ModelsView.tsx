@@ -116,8 +116,8 @@ const MODELS: Record<ModelKey, ModelSpec> = {
   },
 };
 
-export function ModelsView() {
-  const [selectedModel, setSelectedModel] = useState<ModelKey>('larp-1-coder');
+export function ModelsView({ initial }: { initial: ModelKey }) {
+  const [selectedModel, setSelectedModel] = useState<ModelKey>(initial);
   const activeSpec = MODELS[selectedModel];
 
   return (

@@ -49,7 +49,7 @@ export function Footer() {
           <div className="space-y-3">
             <div className="font-mono text-[11px] uppercase tracking-wider text-[#5f5f67]">Contact &amp; Legal</div>
             <div className="flex flex-col gap-2 text-sm">
-              <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white/90 hover:text-white transition-colors w-fit">
+              <a href="mailto:mindlarp.contact@mindlarp.com" className="text-white/90 hover:text-white transition-colors w-fit max-w-full [overflow-wrap:anywhere]">
                 mindlarp.contact@mindlarp.com
               </a>
               <Link href="/legal/ru/offer" className="hover:text-white transition-colors w-fit">Публичная оферта (RU)</Link>

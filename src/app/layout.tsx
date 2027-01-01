@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
+import { Newsreader, Instrument_Serif, Geist, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AppearFallback } from '@/components/AppearFallback';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { HeroVideo } from '@/components/HeroVideo';
 import { CookieConsent } from '@/components/CookieConsent';
 import './globals.css';
+import './editorial.css';
+import './meadow.css';
 
-const inter = Inter({
+const book = Newsreader({ subsets: ['latin'], variable: '--book', weight: ['300','400'] });
+
+const inter = Geist({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
@@ -68,12 +71,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${book.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       style={{ background: '#000000', color: '#ffffff' }}
     >
       <body style={{ background: '#000', color: '#fff' }}>
         <div className="grain" aria-hidden="true" />
-        <HeroVideo />
 
         <div className="page">
           <Header />
