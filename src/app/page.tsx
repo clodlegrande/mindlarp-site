@@ -1,15 +1,12 @@
-import { Hills } from "@/components/Hills";
-import { WorkspaceDemo } from "@/components/WorkspaceDemo";
-import { Scenes } from "@/components/Scenes";
+import { Sky, Features } from "@/components/Sky";
 import {
-  Layers,
-  Play,
   Orbit,
   CodeXml,
   Braces,
   MessageCircle,
   BookOpen,
   Workflow,
+  Terminal,
 } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -54,55 +51,62 @@ const BENCHMARK_BARS = [
 export default function HomePage() {
   return (
     <main id="top">
-      <section className="meadow">
-        <div className="intro">
-          <Link href="/models" className="tag">
-            <Layers />
-            Up to 512K context
-          </Link>
-          <h1>
-            AI for research
-            <br />
-            and engineering
-          </h1>
-          <p>
-            Explore long documents, trace bugs across files, and test changes
-            with MindLarp.
-          </p>
-          <div>
-            <a href="#cases">Explore Use Cases</a>
-            <a href="#examples">
-              <Play /> Take a product tour
-            </a>
+      <div className="sky">
+        <section className="hero" aria-label="Interactive sky">
+          <Sky />
+          <span className="cue">Move to tear the sky</span>
+        </section>
+        <section className="intro in">
+          <div className="used">
+            <span className="faces" aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <b>Larp 1 &amp; Larp 1 Coder</b>
           </div>
-        </div>
-        <WorkspaceDemo />
-        <Hills />
-        <div className="ticker">
-          {[0, 1].map((n) => (
-            <div key={n} aria-hidden={!!n}>
-              {[Orbit, CodeXml, Braces, MessageCircle, BookOpen, Workflow].map(
-                (Icon, i) => (
-                  <span key={i}>
-                    <Icon />
-                    {
-                      [
-                        "Larp 1",
-                        "Larp 1 Coder",
-                        "API",
-                        "MindLarp Chat",
-                        "Research",
-                        "Engineering",
-                      ][i]
-                    }
-                  </span>
-                ),
-              )}
-            </div>
+          <h1>
+            <span className="ln">
+              <span>AI for research</span>
+            </span>
+            <span className="ln">
+              <span>and engineering</span>
+            </span>
+          </h1>
+        </section>
+        <div className="logos" aria-label="MindLarp capabilities">
+          {[0, 1, 2].map((n) => (
+            <ul key={n} aria-hidden={n !== 0}>
+              {[
+                Orbit,
+                CodeXml,
+                Braces,
+                MessageCircle,
+                BookOpen,
+                Workflow,
+                Terminal,
+              ].map((Icon, i) => (
+                <li key={i} className={"abbcdef"[i]}>
+                  <Icon />
+                  {
+                    [
+                      "Larp 1",
+                      "Larp 1 Coder",
+                      "API",
+                      "MindLarp Chat",
+                      "Research",
+                      "Engineering",
+                      "SDK",
+                    ][i]
+                  }
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
-      </section>
-      <Scenes />
+        <Features />
+      </div>
       <div className="journal">
         <section className="catalog">
           <div>
@@ -228,6 +232,27 @@ for await (const part of stream) {
   process.stdout.write(part.choices[0]?.delta?.content ?? "");
 }`}</code>
             </pre>
+          </div>
+        </section>
+      </div>
+      <div className="sky">
+        <section className="band in">
+          <Sky band />
+          <div className="in2">
+            <h2>
+              Start with
+              <br />
+              MindLarp
+            </h2>
+            <div className="row">
+              <p>
+                Bring your documents or code to MindLarp Chat, or build with the
+                API.
+              </p>
+              <a href={CHAT_URL} className="skyButton">
+                Start a chat
+              </a>
+            </div>
           </div>
         </section>
       </div>

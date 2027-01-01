@@ -1,149 +1,91 @@
-'use client';
-
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { CHAT_URL, ROUTE_PATHS, type PageRoute } from '@/types';
-
-const NAV_ITEMS: Array<{
-  route: PageRoute;
-  label: string;
-}> = [
-  { route: 'home', label: 'Product' },
-  { route: 'models', label: 'Models' },
-  { route: 'docs', label: 'Docs' },
-  { route: 'pricing', label: 'Pricing' },
-  { route: 'changelog', label: 'Changelog' },
-];
+"use client";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { CHAT_URL, ROUTE_PATHS } from "@/types";
 
 export function Header() {
-  const pathname = usePathname() ?? '/';
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
+  const pathname = usePathname();
+  const [open, toggle] = useState(false);
+  const box = useRef<HTMLDivElement>(null),
+    button = useRef<HTMLButtonElement>(null);
+  useEffect(() => toggle(false), [pathname]);
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 14);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle('menu-open', menuOpen);
-    return () => {
-      document.body.classList.remove('menu-open');
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
-    };
-
-    const desktopQuery = window.matchMedia('(min-width: 901px)');
-    const handleMediaChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    if (typeof desktopQuery.addEventListener === 'function') {
-      desktopQuery.addEventListener('change', handleMediaChange);
+    if (!open) return;
+    function outside(e: Event) {
+      if (!box.current?.contains(e.target as Node)) toggle(false);
     }
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      if (typeof desktopQuery.removeEventListener === 'function') {
-        desktopQuery.removeEventListener('change', handleMediaChange);
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        toggle(false);
+        button.current?.focus();
       }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
     };
-  }, []);
-
+  }, [open]);
   return (
-    <>
-      <div
-        className="menu-backdrop"
-        aria-hidden="true"
-        onClick={() => setMenuOpen(false)}
-      />
-
-      <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="header-inner">
-          <Link
-            href={ROUTE_PATHS.home}
-            className="logo"
-            aria-label="MindLarp"
-            onClick={() => setMenuOpen(false)}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <g transform="rotate(-30 12 12)">
-                <circle cx="7.3" cy="3.2" r="1.45" />
-                <rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                <circle cx="16.7" cy="20.8" r="1.45" />
-              </g>
-            </svg>
+    <header className={pathname === "/" ? "mast home" : "mast"}>
+      <nav className="skyNav" aria-label="Main">
+        <div ref={box} className="brand">
+          <Link href="/" onClick={() => toggle(false)}>
             <span>
-              Mind<span className="logo-suffix">Larp</span>
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.4"
+              >
+                <path d="M4 18V12a8 8 0 0 1 8-8h3" />
+              </svg>
+              MindLarp
             </span>
           </Link>
-
-          <nav id="site-nav" className="nav" aria-label="Primary">
-            {NAV_ITEMS.map((item) => {
-              const href = ROUTE_PATHS[item.route];
-              const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
-              return (
-                <Link
-                  key={item.route}
-                  href={href}
-                  className={`nav-link${isActive ? ' is-active' : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="header-actions">
-            <Link className="btn btn-ghost sign" href={ROUTE_PATHS.docs}>API Docs</Link>
-
-            <a
-              href={CHAT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-solid"
-            >
-              <span>Try MindLarp</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-
-            <button
-              type="button"
-              className="burger"
-              aria-controls="site-nav"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              <span className="burger-bar" />
-              <span className="burger-bar" />
-              <span className="burger-bar" />
-            </button>
+          <button
+            className="menu"
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="links"
+            ref={button}
+            onClick={() => toggle(!open)}
+          >
+            <i />
+          </button>
+          <div id="links" hidden={!open}>
+            {Object.entries(ROUTE_PATHS).map(([route, href], i) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => toggle(false)}
+                aria-current={href === pathname ? "page" : undefined}
+              >
+                {
+                  [
+                    "Overview",
+                    "Models",
+                    "API documentation",
+                    "Pricing",
+                    "Changelog",
+                  ][i]
+                }
+              </Link>
+            ))}
           </div>
         </div>
-      </header>
-    </>
+        <div className="acts">
+          <Link href="/docs">API Docs</Link>
+          <a className="skyButton" href={CHAT_URL}>
+            Start Chat
+          </a>
+        </div>
+      </nav>
+    </header>
   );
 }

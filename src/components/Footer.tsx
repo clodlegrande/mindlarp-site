@@ -6,8 +6,8 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#050507] text-[#96969e]">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          <div className="md:col-span-2 space-y-3.5">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 mb-12">
+          <div className="lg:col-span-2 space-y-3.5">
             <div className="inline-flex items-center gap-2.5 text-[15.5px] text-white tracking-tight">
               <svg className="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <g transform="rotate(-30 12 12)">
@@ -41,7 +41,7 @@ export function Footer() {
               <Link href={ROUTE_PATHS.pricing} className="hover:text-white transition-colors w-fit">Pricing &amp; Subscriptions</Link>
               <Link href={ROUTE_PATHS.changelog} className="hover:text-white transition-colors w-fit">Changelog</Link>
               <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80 transition-opacity w-fit">
-                Start Chat ↗
+                Start Chat
               </a>
             </nav>
           </div>
