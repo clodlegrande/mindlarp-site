@@ -97,7 +97,8 @@
 
 :root {
   --blue: #2b8bf2;
-  --blue-d: #1f78dc;
+  --action: #1167c3;
+  --blue-d: #10569f;
   --ink: #14161c;
   --mute: #7b7f8a;
   --line: #e6e7ea;
@@ -204,7 +205,7 @@
   place-items: center;
   height: 52px;
   padding: 0 32px;
-  background: var(--blue);
+  background: var(--action);
   color: #fff;
   font: 500 16px/1 var(--sans);
   transition:
@@ -342,7 +343,7 @@
   justify-content: center;
   gap: 8px;
   border-right: 1px solid var(--line);
-  color: #8d9097;
+  color: #656a73;
   font: 600 19px/1 var(--sans);
   letter-spacing: -0.03em;
   transition:
@@ -405,7 +406,7 @@
   max-width: 580px;
   height: 52px;
   padding: 6px;
-  background: var(--blue);
+  background: var(--action);
 }
 .tabs::before {
   content: "";
@@ -608,7 +609,7 @@
   transform: translateY(-50%);
   padding: 4px 9px;
   border-radius: 20px;
-  background: var(--blue);
+  background: var(--action);
   color: #fff;
   font: 500 8.5px/1 var(--sans);
   letter-spacing: 0;
@@ -618,7 +619,7 @@
 .days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 7px;
+  gap: 3px;
   margin-top: 11px;
   text-align: center;
   font: 400 9px/1 var(--sans);
@@ -674,7 +675,7 @@
   color: var(--ink);
 }
 .band .skyButton:hover {
-  background: var(--blue);
+  background: var(--action);
   color: #fff;
 }
 .foot {
@@ -925,7 +926,7 @@ footer a:hover,
 }
 .page .btn-solid,
 .consent .btn-solid {
-  background: #217bda;
+  background: var(--action);
   border-color: transparent;
   color: white;
 }
@@ -993,7 +994,7 @@ footer[class] [class*="text-"] {
   color: #c0c7d2;
 }
 .page .seg-group {
-  background: var(--blue);
+  background: var(--action);
   border: 0;
   border-radius: 0;
   padding: 5px;
@@ -1091,7 +1092,32 @@ footer .social-link {
 .band .in2 {
   background: linear-gradient(90deg, #001b463d, transparent 75%);
 }
-.mast:not(.home) .acts > a:first-child {
-  background: #12386280;
+.mast .acts > a:first-child {
+  background: #123862bc;
   padding: 10px 14px;
+}
+
+.copy-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ffffff45;
+  border-radius: 4px;
+  padding: 5px 10px;
+  background: #ffffff0b;
+  color: white;
+  font: 12px var(--font-jetbrains-mono), monospace;
+  cursor: pointer;
+}
+.copy-action:hover { background: #ffffff20 }
+.workbench-bar { flex-wrap: wrap }
+.workbench-window :is(.text-white\/40, .text-white\/45) { color: #acb2bf }
+.workbench-bar .truncate { white-space: normal; overflow-wrap: anywhere }
+@media (max-width: 480px) {
+  .workbench-bar { gap: 10px; padding-inline: 10px }
+  .workbench-bar .seg-btn { padding-inline: 8px }
+}
+@media (scripting: none) {
+  .feat .rv { opacity: 1; transform: none }
+  .cue, .menu, .copy-action { display: none }
 }

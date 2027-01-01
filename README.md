@@ -25,3 +25,10 @@ npm start
 ```
 
 Contact: `mindlarp.contact@mindlarp.com`
+
+## Route checks
+
+With the production server running, run `node --test tests/routes.test.mjs`
+from a second terminal. Set `SITE_URL` to check another deployment.
+The tests check titles, canonical URLs, Open Graph URLs, legal translations,
+payment page indexing directives, robots.txt and sitemap.xml.

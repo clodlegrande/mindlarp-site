@@ -2,31 +2,25 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { CopyButton } from './CopyButton';
+import { ArrowUpRight } from 'lucide-react';
 import { CHAT_URL, ROUTE_PATHS } from '@/types';
 
 type PreviewKey = 'larp-1-coder' | 'larp-1';
 
 export function HomeInteractivePreview() {
   const [active, setActive] = useState<PreviewKey>('larp-1-coder');
-  const [copied, setCopied] = useState(false);
 
   const curlSnippet =
     active === 'larp-1-coder'
       ? `curl https://api.mindlarp.com/v1/chat/completions \\
   -H "Authorization: Bearer $MINDLARP_API_KEY" \\
+  -H "Content-Type: application/json" \\
   -d '{"model":"larp-1-coder","messages":[{"role":"user","content":"Add sliding-window rate limiting to /api/v1/completions."}]}'`
       : `curl https://api.mindlarp.com/v1/chat/completions \\
   -H "Authorization: Bearer $MINDLARP_API_KEY" \\
+  -H "Content-Type: application/json" \\
   -d '{"model":"larp-1","reasoning_effort":"high","messages":[{"role":"user","content":"Analyze Q4 cloud spend spikes across 14 services."}]}'`;
-
-  const handleCopy = () => {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(curlSnippet).catch(() => {});
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  };
 
   return (
     <div>
@@ -38,11 +32,10 @@ export function HomeInteractivePreview() {
           </h2>
         </div>
 
-        <div className="seg-group self-start md:self-auto" role="tablist" aria-label="Select model trace">
+        <div className="seg-group self-start md:self-auto" role="group" aria-label="Select model trace">
           <button
             type="button"
-            role="tab"
-            aria-selected={active === 'larp-1-coder'}
+            aria-pressed={active === 'larp-1-coder'}
             onClick={() => setActive('larp-1-coder')}
             className={`seg-btn ${active === 'larp-1-coder' ? 'is-active' : ''}`}
           >
@@ -50,8 +43,7 @@ export function HomeInteractivePreview() {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={active === 'larp-1'}
+            aria-pressed={active === 'larp-1'}
             onClick={() => setActive('larp-1')}
             className={`seg-btn ${active === 'larp-1' ? 'is-active' : ''}`}
           >
@@ -80,14 +72,7 @@ export function HomeInteractivePreview() {
             <span className="hidden sm:inline-flex font-mono text-[11px] text-[#96969e] tabular-nums">
               {active === 'larp-1-coder' ? '0.24 s TTFT · 188 tok/s' : '0.38 s TTFT · 142 tok/s'}
             </span>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] font-mono text-[11px] text-[#f5f5f3] cursor-pointer transition-colors"
-            >
-              {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-              <span>{copied ? 'Copied cURL' : 'Copy cURL'}</span>
-            </button>
+            <CopyButton key={active} text={curlSnippet} label="Copy cURL" />
           </div>
         </div>
 

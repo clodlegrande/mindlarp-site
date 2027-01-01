@@ -206,11 +206,10 @@ export function ModelsView({ initial }: { initial: ModelKey }) {
               </h2>
             </div>
 
-            <div className="seg-group self-start md:self-auto" role="tablist" aria-label="Select model to inspect">
+            <div className="seg-group self-start md:self-auto" role="group" aria-label="Select model to inspect">
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedModel === 'larp-1-coder'}
+                aria-pressed={selectedModel === 'larp-1-coder'}
                 onClick={() => setSelectedModel('larp-1-coder')}
                 className={`seg-btn ${selectedModel === 'larp-1-coder' ? 'is-active' : ''}`}
               >
@@ -218,8 +217,7 @@ export function ModelsView({ initial }: { initial: ModelKey }) {
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedModel === 'larp-1'}
+                aria-pressed={selectedModel === 'larp-1'}
                 onClick={() => setSelectedModel('larp-1')}
                 className={`seg-btn ${selectedModel === 'larp-1' ? 'is-active' : ''}`}
               >

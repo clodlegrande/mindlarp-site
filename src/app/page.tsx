@@ -1,3 +1,4 @@
+import { pageMetadata } from "./siteMetadata";
 import { Sky, Features } from "@/components/Sky";
 import {
   Orbit,
@@ -12,6 +13,12 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeInteractivePreview } from "@/components/HomeInteractivePreview";
 import { CHAT_URL, ROUTE_PATHS } from "@/types";
+
+export const metadata = pageMetadata(
+  '/',
+  'MindLarp — Larp 1 & Larp 1 Coder',
+  'MindLarp unifies frontier reasoning in Larp 1 with repository-scale engineering in Larp 1 Coder—available in chat and via API.',
+);
 
 const BENCHMARK_BARS = [
   {

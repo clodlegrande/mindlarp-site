@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { CopyButton } from './CopyButton';
+import { ArrowUpRight } from 'lucide-react';
 import { CHAT_URL, ROUTE_PATHS } from '@/types';
 
 type DocSection = 'quickstart' | 'models' | 'tools' | 'limits';
@@ -90,17 +91,6 @@ const SIDEBAR_LINKS: Array<{ id: DocSection; label: string; subtitle: string }> 
 export function DocsView() {
   const [activeSection, setActiveSection] = useState<DocSection>('quickstart');
   const [codeLang, setCodeLang] = useState<CodeLang>('typescript');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const handleCopy = (id: string, text: string) => {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).catch(() => {});
-    }
-    setCopiedId(id);
-    window.setTimeout(() => {
-      setCopiedId((prev) => (prev === id ? null : prev));
-    }, 1800);
-  };
 
   return (
     <div className="content-sheet">
@@ -137,6 +127,7 @@ export function DocsView() {
                   <button
                     key={item.id}
                     type="button"
+                    aria-current={isActive ? "true" : undefined}
                     onClick={() => setActiveSection(item.id)}
                     className={`w-full text-left px-3 py-2.5 rounded-lg border transition-colors cursor-pointer ${
                       isActive
@@ -176,25 +167,17 @@ export function DocsView() {
                     <div className="font-mono text-[10.5px] uppercase tracking-wider text-[#5f5f67] mb-1">Environment Variable</div>
                     <code className="text-sm text-white font-mono">export MINDLARP_API_KEY=&quot;ml_live_...&quot;</code>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('env', 'export MINDLARP_API_KEY="ml_live_..."')}
-                    className="btn btn-ghost"
-                  >
-                    {copiedId === 'env' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedId === 'env' ? 'Copied' : 'Copy'}</span>
-                  </button>
+                  <CopyButton text={'export MINDLARP_API_KEY="ml_live_..."'} label="Copy" className="btn btn-ghost" />
                 </div>
 
                 <div className="workbench-window">
                   <div className="workbench-bar">
-                    <div className="seg-group" role="tablist" aria-label="Code language">
+                    <div className="seg-group" role="group" aria-label="Code language">
                       {(['typescript', 'python', 'curl'] as CodeLang[]).map((lang) => (
                         <button
                           key={lang}
                           type="button"
-                          role="tab"
-                          aria-selected={codeLang === lang}
+                          aria-pressed={codeLang === lang}
                           onClick={() => setCodeLang(lang)}
                           className={`seg-btn ${codeLang === lang ? 'is-active' : ''}`}
                         >
@@ -203,14 +186,7 @@ export function DocsView() {
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('quickstart-code', CODE_EXAMPLES[codeLang])}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] font-mono text-[11px] text-[#f5f5f3] cursor-pointer transition-colors"
-                    >
-                      {copiedId === 'quickstart-code' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedId === 'quickstart-code' ? 'Copied' : 'Copy snippet'}</span>
-                    </button>
+                    <CopyButton key={codeLang} text={CODE_EXAMPLES[codeLang]} label="Copy snippet" />
                   </div>
 
                   <pre className="p-6 font-mono text-xs sm:text-[13px] leading-6 text-[#e4e4ec] overflow-x-auto bg-[#060608]">
@@ -310,14 +286,7 @@ export function DocsView() {
                 <div className="workbench-window">
                   <div className="workbench-bar">
                     <span className="font-mono text-xs text-[#96969e]">Parallel Function Schema</span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('tool-code', TOOL_EXAMPLE)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] font-mono text-[11px] text-[#f5f5f3] cursor-pointer transition-colors"
-                    >
-                      {copiedId === 'tool-code' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedId === 'tool-code' ? 'Copied' : 'Copy JSON'}</span>
-                    </button>
+                    <CopyButton text={TOOL_EXAMPLE} label="Copy JSON" />
                   </div>
                   <pre className="p-6 font-mono text-xs sm:text-[13px] leading-6 text-[#e4e4ec] overflow-x-auto bg-[#060608]">
                     <code>{TOOL_EXAMPLE}</code>

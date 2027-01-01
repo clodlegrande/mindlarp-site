@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/app/siteMetadata';
 import Link from 'next/link';
 import { CheckCircle2, Clock3 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Payment status',
+  ...pageMetadata('/payment/success', 'Payment status', 'Check your MindLarp payment status.'),
   robots: { index: false, follow: false },
 };
 

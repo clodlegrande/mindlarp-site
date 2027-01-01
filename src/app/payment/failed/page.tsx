@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/app/siteMetadata';
 import Link from 'next/link';
 import { AlertCircle, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Payment not completed',
+  ...pageMetadata('/payment/failed', 'Payment not completed', 'Your MindLarp payment was not completed.'),
   robots: { index: false, follow: false },
 };
 

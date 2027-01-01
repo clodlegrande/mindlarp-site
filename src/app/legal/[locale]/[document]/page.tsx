@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/app/siteMetadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -345,7 +346,12 @@ export async function generateMetadata({
   const { locale, document } = await params;
   const resolved = resolveDocument(locale, document);
   if (!resolved) return {};
-  return { title: `${DOCUMENTS[resolved.lang][resolved.kind].title} · MindLarp` };
+  const { lang, kind } = resolved;
+  const doc = DOCUMENTS[lang][kind];
+  return pageMetadata(`/legal/${lang}/${kind}`, doc.title, doc.intro, {
+    ru: `/legal/ru/${kind}`,
+    en: `/legal/en/${kind}`,
+  });
 }
 
 export default async function LegalPage({
@@ -363,7 +369,7 @@ export default async function LegalPage({
   return (
     <div className="content-sheet">
       <main className="subpage-main">
-        <article className="mx-auto w-full max-w-4xl">
+        <article lang={lang} className="mx-auto w-full max-w-4xl">
           <div className="subpage-hero">
             <span className="eyebrow">MindLarp · Legal</span>
             <h1 className="subpage-title">{doc.title}</h1>
