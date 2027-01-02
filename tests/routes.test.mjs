@@ -87,3 +87,14 @@ test('pricing lists all four token budgets', async () => {
     assert.ok(html.includes(rolling + ' tokens per rolling 5 hours'));
   }
 });
+
+test('both model windows are 1M across the homepage, catalog and pricing', async () => {
+  for (const path of ['/models', '/pricing']) {
+    const html = await get(path);
+    assert.ok((html.match(/1,000,000/g) ?? []).length >= 2, path);
+    assert.doesNotMatch(html, /(?:256|512),000/);
+  }
+  const home = await get('/');
+  assert.match(home, /1M(?:<!-- -->)? context/);
+  assert.doesNotMatch(home, /(?:256|512)K(?:<!-- -->)? context/);
+});

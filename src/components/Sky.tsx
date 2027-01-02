@@ -52,8 +52,8 @@ const metrics = [
   ["Files", "Multi-file refactor", 88.9],
 ] as const;
 const links = [
-  ["Larp 1", "256K context", "/models?model=larp-1"],
-  ["Larp 1 Coder", "512K context", "/models?model=larp-1-coder"],
+  ["Larp 1", "1M context", "/models?model=larp-1"],
+  ["Larp 1 Coder", "1M context", "/models?model=larp-1-coder"],
   ["API documentation", "SDK and streaming", "/docs"],
   ["Pricing", "Plans and token rates", "/pricing"],
 ];

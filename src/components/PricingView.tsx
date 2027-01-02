@@ -204,7 +204,7 @@ export function PricingView() {
                   <td className="py-4 px-4 font-mono text-xs">$2.00</td>
                   <td className="py-4 px-4 font-mono text-xs">$0.50</td>
                   <td className="py-4 px-4 font-mono text-xs">$8.00</td>
-                  <td className="py-4 pl-4">256,000 tokens</td>
+                  <td className="py-4 pl-4">1,000,000 tokens</td>
                 </tr>
                 <tr>
                   <td className="py-4 pr-4">
@@ -214,7 +214,7 @@ export function PricingView() {
                   <td className="py-4 px-4 font-mono text-xs">$2.50</td>
                   <td className="py-4 px-4 font-mono text-xs">$0.62</td>
                   <td className="py-4 px-4 font-mono text-xs">$10.00</td>
-                  <td className="py-4 pl-4">512,000 tokens</td>
+                  <td className="py-4 pl-4">1,000,000 tokens</td>
                 </tr>
               </tbody>
             </table>

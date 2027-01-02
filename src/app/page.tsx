@@ -127,14 +127,14 @@ export default function HomePage() {
               {
                 id: "larp-1",
                 name: "Larp 1",
-                context: "256K",
+                context: "1M",
                 description:
                   "Compare sources, extract structured data and reason through complex questions.",
               },
               {
                 id: "larp-1-coder",
                 name: "Larp 1 Coder",
-                context: "512K",
+                context: "1M",
                 description:
                   "Explore an unfamiliar codebase, edit multiple files and run tests.",
               },

@@ -31,8 +31,8 @@ const MODELS: Record<ModelKey, ModelSpec> = {
     name: 'Larp 1',
     tagline: 'Flagship reasoning & operational intelligence',
     summary:
-      'Designed for multi-step analysis, executive synthesis, structured tool orchestration, and long-horizon knowledge work across 256K tokens.',
-    context: '256,000 tokens',
+      'Designed for multi-step analysis, executive synthesis, structured tool orchestration, and long-horizon knowledge work across up to 1M tokens.',
+    context: '1,000,000 tokens',
     maxOutput: '32,768 tokens',
     ttft: '0.38 s',
     throughput: '142 tok/s',
@@ -75,8 +75,8 @@ const MODELS: Record<ModelKey, ModelSpec> = {
     name: 'Larp 1 Coder',
     tagline: 'Repository-scale software engineering',
     summary:
-      'Engineered for multi-file refactoring, autonomous test repair, terminal tool loops, and clean diff synthesis across 512K codebase contexts.',
-    context: '512,000 tokens',
+      'Engineered for multi-file refactoring, autonomous test repair, terminal tool loops, and clean diff synthesis across codebases of up to 1M tokens.',
+    context: '1,000,000 tokens',
     maxOutput: '65,536 tokens',
     ttft: '0.24 s',
     throughput: '188 tok/s',
@@ -294,8 +294,8 @@ export function ModelsView({ initial }: { initial: ModelKey }) {
                 </tr>
                 <tr>
                   <td className="py-4 pr-4 text-[#96969e]">Context Window</td>
-                  <td className="py-4 px-4">256,000 tokens</td>
-                  <td className="py-4 pl-4">512,000 tokens</td>
+                  <td className="py-4 px-4">1,000,000 tokens</td>
+                  <td className="py-4 pl-4">1,000,000 tokens</td>
                 </tr>
                 <tr>
                   <td className="py-4 pr-4 text-[#96969e]">Max Output Tokens (API-only)</td>

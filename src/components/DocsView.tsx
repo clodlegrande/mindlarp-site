@@ -220,13 +220,13 @@ export function DocsView() {
                     <tbody className="divide-y divide-white/[0.08] text-[#d4d4dc] tabular-nums">
                       <tr>
                         <td className="py-3.5 pr-4 font-mono text-xs text-white">larp-1</td>
-                        <td className="py-3.5 px-4">256,000</td>
+                        <td className="py-3.5 px-4">1,000,000</td>
                         <td className="py-3.5 px-4">32,768</td>
                         <td className="py-3.5 pl-4 text-[#96969e]">General reasoning, research, tool orchestration</td>
                       </tr>
                       <tr>
                         <td className="py-3.5 pr-4 font-mono text-xs text-white">larp-1-coder</td>
-                        <td className="py-3.5 px-4">512,000</td>
+                        <td className="py-3.5 px-4">1,000,000</td>
                         <td className="py-3.5 px-4">65,536</td>
                         <td className="py-3.5 pl-4 text-[#96969e]">Code generation, multi-file diffs, CI/CLI agents</td>
                       </tr>
