@@ -26,8 +26,9 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '0 ₽',
     unit: 'forever',
     ctaLabel: 'Start Chat',
-    weeklyQuota: 'Base weekly usage limit',
+    weeklyQuota: '200K tokens / week',
     features: [
+      '20K tokens per rolling 5 hours',
       'Access to MindLarp Chat',
       'Larp 1 and Larp 1 Coder models',
       '30% weekly sub-cap on Agent & Coding',
@@ -42,8 +43,9 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '1,600 ₽',
     unit: '/ month',
     ctaLabel: 'Subscribe',
-    weeklyQuota: '15× Free weekly usage',
+    weeklyQuota: '3M tokens / week',
     features: [
+      '300K tokens per rolling 5 hours',
       'Access to Larp 1 and Larp 1 Coder',
       'Full weekly limit usable in Agent & Coding',
       'Up to 8,192 output tokens & 24-step Coding',
@@ -59,8 +61,9 @@ const PLANS: SubscriptionPlan[] = [
     unit: '/ month',
     featured: true,
     ctaLabel: 'Subscribe',
-    weeklyQuota: '4× more usage than Pro',
+    weeklyQuota: '12M tokens / week',
     features: [
+      '1.2M tokens per rolling 5 hours',
       'Access to Larp 1 and Larp 1 Coder',
       'Full weekly limit usable in Agent & Coding',
       'Up to 8,192 output tokens & 24-step Coding',
@@ -75,8 +78,9 @@ const PLANS: SubscriptionPlan[] = [
     rubPrice: '10,000 ₽',
     unit: '/ month',
     ctaLabel: 'Subscribe',
-    weeklyQuota: '8.3× more usage than Pro',
+    weeklyQuota: '25M tokens / week',
     features: [
+      '2.5M tokens per rolling 5 hours',
       'Access to Larp 1 and Larp 1 Coder',
       'Highest weekly capacity for Agent, Coding & API',
       'Up to 8,192 output tokens & 24-step Coding',
@@ -95,7 +99,7 @@ export function PricingView() {
             Predictable plans for <em>chat</em> and <em>API</em>.
           </h1>
           <p className="lede">
-            Start with the free plan and scale to higher weekly usage limits when your work requires it.
+            Use up to 10% of your weekly tokens in any rolling 5 hours. Your weekly budget resets every Monday at 00:00 UTC.
             Paid plans are billed monthly.
           </p>
           <div className="mt-6">
@@ -162,7 +166,7 @@ export function PricingView() {
         </section>
 
         <p className="text-xs text-[#5f5f67] mb-14">
-          Payments are processed securely by RollyPay. Token-weighted weekly usage limits reset every Monday at 00:00 UTC across MindLarp Chat and API.
+          Payments are processed securely by RollyPay. Input and output tokens count equally. Each request leaves the 5-hour window exactly 5 hours later, even across the weekly reset. See both percentages in Chat under Usage.
         </p>
 
         <section className="surface-card p-7 sm:p-9">

@@ -20,8 +20,8 @@ const PRICES = [
     plan: 'Free',
     usd: '$0',
     rub: '0 ₽',
-    quotaRu: 'Базовый недельный лимит (до 30% на Agent/Coding)',
-    quotaEn: 'Base weekly usage limit (30% Agent/Coding sub-cap)',
+    quotaRu: '200 000 / 20 000 (до 30% за неделю на Agent и Coding)',
+    quotaEn: '200,000 / 20,000 (30% weekly cap for Agent and Coding)',
     periodRu: 'бесплатно',
     periodEn: 'free',
   },
@@ -29,8 +29,8 @@ const PRICES = [
     plan: 'Pro',
     usd: '$19',
     rub: '1 600 ₽',
-    quotaRu: '15× от Free (полный лимит на Agent/Coding)',
-    quotaEn: '15× Free weekly usage (full Agent/Coding)',
+    quotaRu: '3 000 000 / 300 000',
+    quotaEn: '3,000,000 / 300,000',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -38,8 +38,8 @@ const PRICES = [
     plan: 'Plus',
     usd: '$79',
     rub: '6 600 ₽',
-    quotaRu: '4× больше использования, чем Pro',
-    quotaEn: '4× more weekly usage than Pro',
+    quotaRu: '12 000 000 / 1 200 000',
+    quotaEn: '12,000,000 / 1,200,000',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -47,8 +47,8 @@ const PRICES = [
     plan: 'Studio',
     usd: '$120',
     rub: '10 000 ₽',
-    quotaRu: '8.3× больше использования, чем Pro',
-    quotaEn: '8.3× more weekly usage than Pro',
+    quotaRu: '25 000 000 / 2 500 000',
+    quotaEn: '25,000,000 / 2,500,000',
     periodRu: 'в месяц',
     periodEn: 'per month',
   },
@@ -394,7 +394,7 @@ export default async function LegalPage({
                     <th className="py-3 pr-4 font-normal">{isRu ? 'Тариф' : 'Plan'}</th>
                     <th className="py-3 px-4 font-normal">USD</th>
                     <th className="py-3 px-4 font-normal">RUB</th>
-                    <th className="py-3 px-4 font-normal">{isRu ? 'Недельный лимит (сброс Пн 00:00 UTC)' : 'Weekly limit (resets Mon 00:00 UTC)'}</th>
+                    <th className="py-3 px-4 font-normal">{isRu ? 'Токены за неделю / за 5 часов' : 'Tokens per week / per 5 hours'}</th>
                     <th className="py-3 pl-4 font-normal">{isRu ? 'Период' : 'Billing period'}</th>
                   </tr></thead>
                   <tbody className="divide-y divide-white/[0.08] text-[#d4d4dc]">
@@ -409,6 +409,11 @@ export default async function LegalPage({
                     ))}
                   </tbody>
                 </table>
+              <p className="mt-4 text-sm">
+                {isRu
+                  ? 'Входные и выходные токены учитываются одинаково. Недельный лимит обновляется каждый понедельник в 00:00 UTC. За любые 5 часов можно использовать до 10% недельного лимита. Каждый запрос перестаёт учитываться в этом окне через 5 часов, в том числе при смене недели.'
+                  : 'Input and output tokens count equally. Weekly limits reset every Monday at 00:00 UTC. Up to 10% of the weekly budget may be used in any rolling 5 hours. Each request leaves this window after 5 hours, including across the weekly reset.'}
+              </p>
               </div>
             </section>
           )}

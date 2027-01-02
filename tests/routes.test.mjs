@@ -70,3 +70,20 @@ test('payment return shows pending confirmation and prevents accidental retries'
   assert.doesNotMatch(html, /Thank you for your payment|lucide-circle-check/i);
   assert.match(html, /lucide-hourglass/);
 });
+
+test('subscription windows agree across pricing and both offers', async () => {
+  for (const path of ['/pricing', '/legal/en/offer', '/legal/ru/offer']) {
+    const html = await get(path);
+    assert.match(html, /10%/);
+    assert.match(html, /00:00 UTC/);
+    assert.match(html, /5 hours|5 часов/);
+  }
+});
+
+test('pricing lists all four token budgets', async () => {
+  const html = await get('/pricing');
+  for (const [weekly, rolling] of [['200K','20K'], ['3M','300K'], ['12M','1.2M'], ['25M','2.5M']]) {
+    assert.ok(html.includes(weekly + ' tokens / week'));
+    assert.ok(html.includes(rolling + ' tokens per rolling 5 hours'));
+  }
+});

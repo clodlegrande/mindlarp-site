@@ -308,7 +308,7 @@ export function DocsView() {
                   <span className="eyebrow">04 / Rate Limits</span>
                   <h2 className="text-2xl font-medium text-white tracking-tight">Rate Limits &amp; Error Codes</h2>
                   <p className="text-sm text-[#96969e] mt-2 leading-relaxed">
-                    Quotas scale automatically with your MindLarp subscription or organization spend tier.
+                    Subscription usage counts input and output tokens equally. Weekly budgets reset Monday at 00:00 UTC. The rolling 5-hour cap is 10% of the weekly budget. Per-minute rate limits apply separately.
                   </p>
                 </div>
 
